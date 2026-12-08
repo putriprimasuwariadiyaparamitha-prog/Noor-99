@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Noor 99 — Pembelajaran Asmaul Husna Interaktif</title>
+
+  <!-- Google Fonts: Amiri (Kaligrafi Arab Elegan) & Plus Jakarta Sans (UI Modern) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Konfigurasi Warna, Font & Shadow Kustom Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          colors: {
+            emerald: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              200: '#A7F3D0',
+              600: '#059669',
+              700: '#047857',
+              800: '#065F46',
+              900: '#064E3B',
+              950: '#022C22',
+            },
+            cream: {
+              50: '#FDFBF7',
+              100: '#F8F4EA',
+              200: '#EFE8D8',
+            },
+            gold: {
+              300: '#FCD34D',
+              400: '#FBBF24',
+              500: '#D97706',
+              600: '#B45309',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(6, 78, 59, 0.08)',
+            'gold': '0 8px 24px -6px rgba(217, 119, 6, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Pola Geometri Islami Halus sebagai Latar Belakang */
+    .islamic-pattern {
+      background-color: #FDFBF7;
+      background-image: radial-gradient(#065F46 0.65px, transparent 0.65px), radial-gradient(#D97706 0.65px, #FDFBF7 0.65px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      background-blend-mode: multiply;
+    }
+
+    /* Animasi 3D Flip untuk Mode Flashcard */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* Animasi Gelombang Audio saat Suara Diputar */
+    @keyframes soundWave {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+    .animate-wave-1 { animation: soundWave 0.7s infinite ease-in-out; }
+    .animate-wave-2 { animation: soundWave 0.7s infinite ease-in-out 0.15s; }
+    .animate-wave-3 { animation: soundWave 0.7s infinite ease-in-out 0.3s; }
+
+    /* Menyembunyikan scrollbar horizontal pada filter pill */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="islamic-pattern text-slate-800 font-sans antialiased selection:bg-emerald-800 selection:text-white pb-24 md:pb-12">
+
+  <!-- ==================== TOP HEADER (DESKTOP & MOBILE BRANDING) ==================== -->
+  <header class="sticky top-0 z-30 bg-emerald-950/95 backdrop-blur-md text-white border-b border-emerald-800/60 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 md:h-20 flex items-center justify-between">
+      <!-- Logo & Identitas Noor 99 -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('explore')">
+        <div class="w-10 h-10 md:w-11 md:h-11 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-gold shrink-0">
+          <!-- Ikon Bintang Segi Delapan (Rub el Hizb) -->
+          <svg class="w-6 h-6 text-emerald-950" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.8 4.2L19 4L18.8 8.2L22 11L18.8 13.8L19 18L14.8 17.8L12 21L9.2 17.8L5 18L5.2 13.8L2 11L5.2 8.2L5 4L9.2 4.2L12 1ZM12 6.5L9.5 9L7 11.5L9.5 14L12 16.5L14.5 14L17 11.5L14.5 9L12 6.5Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl md:text-2xl font-extrabold tracking-tight text-white">Noor <span class="text-gold-400">99</span></h1>
+            <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-800 text-emerald-200 border border-emerald-700">Asmaul Husna</span>
+          </div>
+          <p class="text-[11px] md:text-xs text-emerald-200/80">Cahaya Mengenal Nama-Nama Indah Allah</p>
+        </div>
+      </div>
+
+      <!-- Navigasi Desktop & Tablet (Tersembunyi di layar kecil) -->
+      <nav class="hidden md:flex items-center gap-2 bg-emerald-900/80 p-1.5 rounded-2xl border border-emerald-800">
+        <button onclick="switchTab('explore')" id="nav-desktop-explore" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-gold-500 text-emerald-950 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          99 Nama
+        </button>
+        <button onclick="switchTab('flashcard')" id="nav-desktop-flashcard" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-emerald-100 hover:text-white hover:bg-emerald-800/70">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          Flashcard
+        </button>
+        <button onclick="switchTab('quiz')" id="nav-desktop-quiz" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-emerald-100 hover:text-white hover:bg-emerald-800/70">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Latihan Kuis
+        </button>
+      </nav>
+
+      <!-- Indikator Progres Hafalan Singkat di Header -->
+      <div class="flex items-center gap-2.5 bg-emerald-900/90 border border-emerald-700/80 px-3 py-1.5 rounded-2xl">
+        <div class="text-right">
+          <p class="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">Hafalan</p>
+          <p class="text-xs md:text-sm font-bold text-white"><span id="header-memorized-count" class="text-gold-400">0</span> / 99</p>
+        </div>
+        <div class="w-8 h-8 rounded-xl bg-emerald-800 flex items-center justify-center text-gold-400">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO & PROGRESS BANNER ==================== -->
+  <section class="bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-800 text-white pt-6 pb-10 px-4 sm:px-6 relative overflow-hidden">
+    <!-- Dekorasi Cahaya Lembut -->
+    <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="max-w-xl">
+          <p class="font-arabic text-2xl sm:text-3xl text-gold-300 mb-1" dir="rtl">وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا</p>
+          <p class="text-xs sm:text-sm text-emerald-100/90 italic mb-3">"Dan Allah memiliki Asmaul Husna (nama-nama yang terbaik), maka bermohonlah kepada-Nya dengan menyebutnya..." (QS. Al-A'raf: 180)</p>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Pelajari, Dengarkan & Hafalkan 99 Nama Allah</h2>
+        </div>
+
+        <!-- Kartu Progres Hafalan Interaktif -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 w-full md:w-80 shrink-0">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-200">Progres Hafalan Kamu</span>
+            <span id="progress-percentage" class="text-sm font-extrabold text-gold-400">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-emerald-950/70 rounded-full overflow-hidden mb-2.5">
+            <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-gold-400 to-gold-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-emerald-100">
+            <span><strong id="banner-memorized-count" class="text-white">0</strong> dari 99 nama dihafal</span>
+            <button onclick="resetProgressPrompt()" class="text-emerald-300 hover:text-gold-300 underline transition-colors">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 -mt-5 relative z-20">
+
+    <!-- ==================== TAB 1: JELAJAH 99 NAMA ==================== -->
+    <div id="view-explore" class="view-section">
+      <!-- Bar Pencarian & Filter -->
+      <div class="bg-white rounded-2xl shadow-soft border border-cream-200 p-3.5 sm:p-4 mb-6">
+        <div class="flex flex-col md:flex-row gap-3">
+          <!-- Input Pencarian -->
+          <div class="relative flex-1">
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input
+              type="text"
+              id="search-input"
+              oninput="handleSearchAndFilter()"
+              placeholder="Cari nomor (1-99), nama Latin (misal: Ar-Rahman), atau arti..."
+              class="w-full pl-11 pr-10 py-3 bg-cream-50 border border-cream-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-transparent transition-all"
+            />
+            <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <!-- Tombol Filter Status Hafalan -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+            <button onclick="setFilterMode('all')" id="filter-all" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-emerald-800 text-white shadow-sm transition-all">
+              Semua (99)
+            </button>
+            <button onclick="setFilterMode('memorized')" id="filter-memorized" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-cream-100 text-slate-700 hover:bg-cream-200 transition-all">
+              Sudah Hafal (<span id="pill-memorized-count">0</span>)
+            </button>
+            <button onclick="setFilterMode('unmemorized')" id="filter-unmemorized" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-cream-100 text-slate-700 hover:bg-cream-200 transition-all">
+              Belum Hafal (<span id="pill-unmemorized-count">99</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Daftar Asmaul Husna -->
+      <div id="asmaul-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Kartu dirender dinamis oleh JavaScript -->
+      </div>
+
+      <!-- Empty State jika pencarian tidak ditemukan -->
+      <div id="empty-state" class="hidden bg-white rounded-3xl border border-cream-200 p-10 text-center my-6 shadow-soft">
+        <div class="w-16 h-16 rounded-2xl bg-cream-100 text-emerald-800 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-800 mb-1">Nama Tidak Ditemukan</h3>
+        <p class="text-sm text-slate-500 mb-4">Coba kata kunci lain atau ubah filter status hafalan kamu.</p>
+        <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-emerald-800 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors">Tampilkan Semua Nama</button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: MODE FLASHCARD ==================== -->
+    <div id="view-flashcard" class="view-section hidden">
+      <div class="bg-white rounded-3xl shadow-soft border border-cream-200 p-5 sm:p-8 max-w-2xl mx-auto">
+        <!-- Header Kontrol Flashcard -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-emerald-950">Kartu Hafalan (Flashcard)</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Ketuk untuk membalik • Geser kiri/kanan di layar sentuh</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleFlashcardShuffle()" id="btn-shuffle-fc" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-slate-700 hover:bg-cream-200 flex items-center gap-1.5 transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span id="shuffle-label">Urut (1-99)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Indikator Posisi Kartu -->
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-3">
+          <span>Kartu <strong id="fc-current-pos" class="text-emerald-800">1</strong> dari 99</span>
+          <span id="fc-status-badge" class="px-2.5 py-0.5 rounded-full bg-cream-100 text-slate-600">Belum Hafal</span>
+        </div>
+
+        <!-- Area Kartu 3D Flip -->
+        <div id="flashcard-swipe-area" class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer mb-6 select-none" onclick="flipFlashcard()">
+          <div id="flashcard-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+
+            <!-- SISI DEPAN KARTU (ARAB & LATIN) -->
+            <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-lg border border-emerald-700">
+              <div class="flex items-center justify-between">
+                <span id="fc-number" class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center font-bold text-gold-300 text-sm">1</span>
+                <button onclick="event.stopPropagation(); speakCurrentFlashcard()" class="p-3 rounded-xl bg-white/15 hover:bg-white/25 text-white transition-all flex items-center gap-2 text-xs font-semibold">
+                  <svg class="w-5 h-5 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                  Dengar
+                </button>
+              </div>
+
+              <div class="text-center my-auto">
+                <p id="fc-arabic" class="font-arabic text-5xl sm:text-6xl md:text-7xl text-gold-300 leading-relaxed mb-4 drop-shadow" dir="rtl">الرَّحْمَنُ</p>
+                <h4 id="fc-latin" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Ar-Rahman</h4>
+              </div>
+
+              <div class="text-center text-xs text-emerald-200/80 flex items-center justify-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                Ketuk kartu untuk membalik & melihat arti
+              </div>
+            </div>
+
+            <!-- SISI BELAKANG KARTU (ARTI & TADABBUR) -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-cream-50 text-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-lg border-2 border-gold-400">
+              <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+                <span id="fc-back-latin" class="font-bold text-emerald-900 text-base sm:text-lg">1. Ar-Rahman</span>
+                <span id="fc-back-arabic" class="font-arabic text-2xl text-emerald-800" dir="rtl">الرَّحْمَنُ</span>
+              </div>
+
+              <div class="my-auto text-center px-2">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-600 bg-gold-300/30 px-3 py-1 rounded-full mb-2">Arti & Makna</span>
+                <h4 id="fc-meaning" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mb-3">Yang Maha Pengasih</h4>
+                <p id="fc-tadabbur" class="text-xs sm:text-sm text-slate-600 leading-relaxed">Allah melimpahkan kasih sayang-Nya kepada seluruh makhluk di dunia tanpa terkecuali.</p>
+              </div>
+
+              <div class="text-center text-xs text-slate-400">
+                Ketuk lagi untuk kembali ke depan
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Navigasi Bawah Flashcard -->
+        <div class="flex items-center justify-between gap-3">
+          <button onclick="prevFlashcard()" class="flex-1 py-3.5 px-4 rounded-2xl bg-cream-100 hover:bg-cream-200 text-slate-800 font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            Sebelumnya
+          </button>
+
+          <button onclick="toggleCurrentFlashcardMemorized()" id="fc-memorize-btn" class="flex-1 py-3.5 px-4 rounded-2xl bg-emerald-800 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span>Tandai Hafal</span>
+          </button>
+
+          <button onclick="nextFlashcard()" class="flex-1 py-3.5 px-4 rounded-2xl bg-cream-100 hover:bg-cream-200 text-slate-800 font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
+            Berikutnya
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: LATIHAN KUIS INTERAKTIF ==================== -->
+    <div id="view-quiz" class="view-section hidden">
+      <div class="bg-white rounded-3xl shadow-soft border border-cream-200 p-5 sm:p-8 max-w-2xl mx-auto">
+
+        <!-- Layar Mulai Kuis -->
+        <div id="quiz-start-screen" class="text-center py-4">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-950 mb-2">Uji Hafalan Asmaul Husna</h3>
+          <p class="text-sm text-slate-600 max-w-md mx-auto mb-6">Jawab 10 pertanyaan pilihan ganda secara acak untuk menguji pemahamanmu terhadap nama-nama indah Allah beserta artinya.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-md mx-auto mb-6 text-left">
+            <button onclick="startQuiz('arab-to-meaning')" class="p-4 rounded-2xl border-2 border-emerald-800 bg-emerald-50/60 hover:bg-emerald-100/70 transition-all">
+              <p class="text-xs font-bold uppercase text-emerald-700 mb-1">Mode 1</p>
+              <p class="font-bold text-slate-900 text-sm">Tebak Arti dari Lafaz</p>
+              <p class="text-xs text-slate-500 mt-1">Diberikan tulisan Arab & Latin, pilih arti yang tepat.</p>
+            </button>
+            <button onclick="startQuiz('meaning-to-arab')" class="p-4 rounded-2xl border-2 border-gold-500 bg-amber-50/60 hover:bg-amber-100/70 transition-all">
+              <p class="text-xs font-bold uppercase text-gold-600 mb-1">Mode 2</p>
+              <p class="font-bold text-slate-900 text-sm">Tebak Lafaz dari Arti</p>
+              <p class="text-xs text-slate-500 mt-1">Diberikan arti dalam Bahasa Indonesia, pilih lafaznya.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Layar Pertanyaan Kuis Aktif -->
+        <div id="quiz-active-screen" class="hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">
+              Soal <span id="quiz-q-number">1</span> / 10
+            </span>
+            <span class="text-xs font-bold text-gold-600 bg-amber-100 px-3 py-1 rounded-full">
+              Skor: <span id="quiz-score">0</span>
+            </span>
+          </div>
+
+          <!-- Progress Bar Kuis -->
+          <div class="w-full h-2 bg-cream-200 rounded-full overflow-hidden mb-6">
+            <div id="quiz-progress-bar" class="h-full bg-emerald-700 transition-all duration-300" style="width: 10%"></div>
+          </div>
+
+          <!-- Kotak Pertanyaan -->
+          <div class="bg-cream-50 border border-cream-200 rounded-2xl p-6 text-center mb-6">
+            <p id="quiz-prompt-label" class="text-xs font-semibold text-slate-500 mb-2">Apa arti dari Asmaul Husna berikut?</p>
+            <div id="quiz-question-display"></div>
+          </div>
+
+          <!-- Pilihan Jawaban -->
+          <div id="quiz-options" class="grid grid-cols-1 gap-3 mb-6"></div>
+
+          <!-- Umpan Balik & Tombol Lanjut -->
+          <div id="quiz-feedback" class="hidden rounded-2xl p-4 mb-4 text-sm font-medium flex items-center justify-between">
+            <span id="quiz-feedback-text"></span>
+            <button onclick="nextQuizQuestion()" class="px-4 py-2 rounded-xl bg-emerald-900 text-white text-xs font-bold hover:bg-emerald-800 transition-colors shrink-0 ml-3">
+              Lanjut →
+            </button>
+          </div>
+        </div>
+
+        <!-- Layar Hasil Kuis -->
+        <div id="quiz-result-screen" class="hidden text-center py-6">
+          <div id="quiz-result-badge" class="w-20 h-20 rounded-3xl bg-gold-400/20 text-gold-600 flex items-center justify-center mx-auto mb-4 text-3xl font-extrabold">
+            100
+          </div>
+          <h3 id="quiz-result-title" class="text-2xl font-extrabold text-emerald-950 mb-2">MasyaAllah, Luar Biasa!</h3>
+          <p id="quiz-result-desc" class="text-sm text-slate-600 max-w-md mx-auto mb-6">Kamu berhasil menjawab 10 dari 10 pertanyaan dengan benar.</p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button onclick="resetQuizToMenu()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-800 text-white font-semibold text-sm hover:bg-emerald-700 transition-colors">
+              Main Lagi
+            </button>
+            <button onclick="switchTab('explore')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-cream-100 text-slate-800 font-semibold text-sm hover:bg-cream-200 transition-colors">
+              Kembali ke Daftar 99 Nama
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== BUKU MATERI DIGITAL (KITAB INTERAKTIF 99 ASMAUL HUSNA) ==================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-emerald-950/75 backdrop-blur-xs p-0 sm:p-4 transition-opacity">
+    <div id="detail-modal-card" class="bg-cream-50 w-full sm:max-w-3xl rounded-t-3xl sm:rounded-3xl shadow-2xl border border-cream-200 overflow-hidden transform transition-all h-[94vh] sm:h-[90vh] flex flex-col">
+
+      <!-- Header Buku Materi -->
+      <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 text-white px-5 sm:px-7 py-4 flex items-center justify-between shrink-0 border-b border-emerald-700/60">
+        <div class="flex items-center gap-3">
+          <span id="modal-number" class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-500 text-emerald-950 font-extrabold text-sm flex items-center justify-center shadow-sm">1</span>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs uppercase tracking-wider text-gold-300 font-bold">Buku Materi Noor 99</span>
+              <span class="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-emerald-800 text-emerald-200 border border-emerald-700">Kitab Tadabbur & Amal</span>
+            </div>
+            <p class="text-[11px] text-emerald-200/80">Menyelami Makna, Kisah Teladan & Aplikasi Nyata</p>
+          </div>
+        </div>
+        <button onclick="closeDetailModal()" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors" aria-label="Tutup Buku Materi">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Konten Utama Buku Materi (Scrollable) -->
+      <div id="book-scroll-container" class="flex-1 overflow-y-auto px-4 sm:px-7 py-5 sm:py-6 space-y-5">
+
+        <!-- Sampul / Header Bab Asmaul Husna -->
+        <div class="bg-white border border-cream-200 rounded-3xl p-5 sm:p-7 text-center relative shadow-soft overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-emerald-800 via-gold-400 to-emerald-800"></div>
+
+          <p id="modal-arabic" class="font-arabic text-5xl sm:text-6xl md:text-7xl text-emerald-950 leading-relaxed mb-2 drop-shadow-xs" dir="rtl">الرَّحْمَنُ</p>
+          <h3 id="modal-latin" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 tracking-tight">Ar-Rahman</h3>
+          <p id="modal-meaning" class="text-base sm:text-lg font-bold text-gold-600 mt-1">Yang Maha Pengasih</p>
+
+          <!-- Dalil Al-Qur'an Singkat -->
+          <div class="mt-4 pt-3.5 border-t border-cream-100 max-w-xl mx-auto">
+            <p id="modal-dalil" class="text-xs sm:text-sm text-slate-600 italic leading-relaxed">
+              "Tuhan Yang Maha Pemurah, Yang telah mengajarkan Al-Qur'an." (QS. Ar-Rahman: 1-2)
+            </p>
+          </div>
+
+          <!-- Tombol Aksi Cepat: Audio & Tandai Hafal -->
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            <button onclick="speakModalName()" id="modal-audio-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all active:scale-95">
+              <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              <span>Dengar Pelafalan</span>
+            </button>
+
+            <button onclick="toggleModalMemorized()" id="modal-memorize-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all border-2"></button>
+          </div>
+        </div>
+
+        <!-- Navigasi Bab Buku Materi (Tab Interaktif) -->
+        <div class="sticky top-0 z-10 bg-cream-50/95 backdrop-blur-xs py-1">
+          <div class="grid grid-cols-3 gap-1.5 bg-cream-200/70 p-1.5 rounded-2xl border border-cream-200">
+            <button onclick="switchBookChapter('kisah')" id="book-tab-kisah" class="book-tab-btn py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-800 text-white shadow-xs transition-all flex items-center justify-center gap-1.5">
+              <span>Kisah Hamba</span>
+            </button>
+            <button onclick="switchBookChapter('kasus')" id="book-tab-kasus" class="book-tab-btn py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-white/60 transition-all flex items-center justify-center gap-1.5">
+              <span>Studi Kasus</span>
+            </button>
+            <button onclick="switchBookChapter('hikmah')" id="book-tab-hikmah" class="book-tab-btn py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-white/60 transition-all flex items-center justify-center gap-1.5">
+              <span>Hikmah & Nilai</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BAB 1: KISAH HAMBA ALLAH TERKAIT -->
+        <section id="book-section-kisah" class="book-chapter-panel bg-white rounded-3xl p-5 sm:p-7 border border-cream-200 shadow-soft space-y-4">
+          <div class="flex items-center gap-2.5 border-b border-cream-100 pb-3">
+            <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">I</span>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Kisah Hamba Allah Terkait</span>
+              <h4 id="modal-story-title" class="text-base sm:text-lg font-extrabold text-emerald-950">Judul Kisah Teladan</h4>
+            </div>
+          </div>
+          <p id="modal-story-body" class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line"></p>
+        </section>
+
+        <!-- BAB 2: STUDI KASUS KEHIDUPAN MODERN -->
+        <section id="book-section-kasus" class="book-chapter-panel hidden bg-white rounded-3xl p-5 sm:p-7 border border-cream-200 shadow-soft space-y-4">
+          <div class="flex items-center gap-2.5 border-b border-cream-100 pb-3">
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-gold-600 flex items-center justify-center font-bold text-xs">II</span>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Studi Kasus Kehidupan Sehari-Hari</span>
+              <h4 id="modal-case-title" class="text-base sm:text-lg font-extrabold text-emerald-950">Situasi & Penerapan Nyata</h4>
+            </div>
+          </div>
+
+          <div class="bg-cream-50 border-l-4 border-gold-500 p-4 rounded-r-2xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Situasi Masalah:</p>
+            <p id="modal-case-problem" class="text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <div class="bg-emerald-50/70 border-l-4 border-emerald-700 p-4 rounded-r-2xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Solusi & Sikap Meneladani Asma Ini:</p>
+            <p id="modal-case-solution" class="text-sm text-slate-800 leading-relaxed"></p>
+          </div>
+        </section>
+
+        <!-- BAB 3: HIKMAH & NILAI PRAKTIS -->
+        <section id="book-section-hikmah" class="book-chapter-panel hidden bg-white rounded-3xl p-5 sm:p-7 border border-cream-200 shadow-soft space-y-4">
+          <div class="flex items-center gap-2.5 border-b border-cream-100 pb-3">
+            <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">III</span>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Hikmah, Nilai & Amalan Harian</span>
+              <h4 class="text-base sm:text-lg font-extrabold text-emerald-950">Intisari Pembentuk Karakter</h4>
+            </div>
+          </div>
+
+          <div class="bg-cream-50 p-4 rounded-2xl border border-cream-200">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Makna & Tadabbur Mendalam:</p>
+            <p id="modal-tadabbur" class="text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Poin Hikmah & Amalan Praktis:</p>
+            <ul id="modal-wisdom-list" class="space-y-2.5"></ul>
+          </div>
+
+          <!-- Catatan Refleksi / Tadabbur Pribadi Tersimpan di localStorage -->
+          <div class="pt-3 border-t border-cream-100">
+            <div class="flex items-center justify-between mb-2">
+              <label for="modal-personal-note" class="text-xs font-bold uppercase tracking-wider text-emerald-800">Catatan Tadabbur Pribadi Kamu</label>
+              <span id="note-saved-badge" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full hidden">Tersimpan</span>
+            </div>
+            <textarea
+              id="modal-personal-note"
+              rows="3"
+              oninput="savePersonalNote()"
+              placeholder="Tulis pelajaran, doa, atau niat amalanmu terkait Asma ini..."
+              class="w-full p-3.5 rounded-2xl bg-cream-50 border border-cream-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-700 transition-all"
+            ></textarea>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Footer Navigasi Halaman Buku (Sebelumnya / Loncat Bab / Berikutnya) -->
+      <div class="bg-white border-t border-cream-200 px-4 sm:px-7 py-3.5 flex items-center justify-between gap-2 shrink-0">
+        <button onclick="navigateModal(-1)" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-1.5 transition-colors active:scale-95">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span class="hidden sm:inline">Bab</span><span>Sebelumnya</span>
+        </button>
+
+        <!-- Pemilih Cepat Bab 1-99 -->
+        <div class="flex items-center gap-1.5 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+          <span class="text-xs font-bold text-emerald-900">Bab</span>
+          <select id="modal-chapter-select" aria-label="Pilih Bab 1 sampai 99" onchange="openDetailModal(Number(this.value))" class="bg-transparent text-xs sm:text-sm font-extrabold text-emerald-950 focus:outline-none cursor-pointer"></select>
+          <span class="text-xs font-bold text-emerald-700">/ 99</span>
+        </div>
+
+        <button onclick="navigateModal(1)" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 transition-colors active:scale-95">
+          <span class="hidden sm:inline">Bab</span><span>Berikutnya</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI RESET PROGRES ==================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-emerald-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-xl border border-cream-200">
+      <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      </div>
+      <h4 class="text-lg font-bold text-slate-900 mb-1">Reset Progres Hafalan?</h4>
+      <p class="text-xs sm:text-sm text-slate-500 mb-5">Semua tanda hafalan yang sudah kamu simpan akan dihapus dan kembali ke 0 / 99.</p>
+      <div class="flex gap-2.5">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-cream-100 text-slate-700 text-sm font-semibold hover:bg-cream-200">Batal</button>
+        <button onclick="confirmResetProgress()" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white text-sm font-semibold hover:bg-red-700">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-notification" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div class="bg-emerald-950 text-white px-4 py-2.5 rounded-2xl shadow-lg border border-emerald-700 text-xs sm:text-sm font-medium flex items-center gap-2 whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+      <span id="toast-message">Pesan notifikasi</span>
+    </div>
+  </div>
+
+  <!-- ==================== BOTTOM NAVIGATION BAR (KHUSUS PONSEL / MOBILE) ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-cream-200 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] px-2 py-1.5">
+    <div class="grid grid-cols-3 gap-1 max-w-md mx-auto">
+      <button onclick="switchTab('explore')" id="nav-mobile-explore" class="nav-btn-mobile flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-emerald-800 bg-emerald-50 font-bold transition-all">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        <span class="text-[11px]">99 Nama</span>
+      </button>
+
+      <button onclick="switchTab('flashcard')" id="nav-mobile-flashcard" class="nav-btn-mobile flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-slate-500 hover:text-emerald-800 font-medium transition-all">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        <span class="text-[11px]">Flashcard</span>
+      </button>
+
+      <button onclick="switchTab('quiz')" id="nav-mobile-quiz" class="nav-btn-mobile flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-slate-500 hover:text-emerald-800 font-medium transition-all">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-[11px]">Kuis</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== JAVASCRIPT: DATA LENGKAP 99 ASMAUL HUSNA & LOGIKA APLIKASI ==================== -->
+  <script>
+    const ASMAUL_HUSNA = [
+      {
+        id: 1, arabic: "الرَّحْمَنُ", latin: "Ar-Rahman", meaning: "Yang Maha Pengasih",
+        dalil: "\"Tuhan Yang Maha Pemurah, Yang telah mengajarkan Al-Qur'an.\" (QS. Ar-Rahman: 1-2)",
+        tadabbur: "Kasih sayang Allah yang melimpah ruah meliputi seluruh makhluk di alam semesta tanpa memandang iman maupun perbuatannya di dunia.",
+        storyTitle: "Kasih Sayang Rasulullah ﷺ kepada Anak Yatim & Hewan",
+        storyBody: "Suatu hari di pagi Idul Fitri, Rasulullah ﷺ melihat seorang anak kecil menangis tersedu-sedu di pinggir jalan karena tidak memiliki pakaian baru dan orang tuanya telah wafat. Nabi mendekatinya dengan penuh kasih sayang, mengusap air matanya, lalu membawanya pulang ke rumah bersama Aisyah r.a. dan bersabda: 'Tidakkah engkau rela jika Muhammad menjadi ayahmu dan Aisyah menjadi ibumu?' Begitulah wujud nyata meneladani sifat Ar-Rahman: menebarkan kasih tanpa syarat kepada siapa saja yang membutuhkan.",
+        caseTitle: "Menolong Rekan Kerja atau Tetangga yang Berbeda Latar Belakang",
+        caseProblem: "Di lingkungan perumahan atau kantor, seorang tetangga yang berbeda keyakinan mengalami musibah kecelakaan dan kesulitan mengurus keluarganya. Sebagian orang ragu membantu karena perbedaan latar belakang.",
+        caseSolution: "Meneladani Ar-Rahman berarti menebarkan kebaikan universal kepada seluruh makhluk Allah. Segera ulurkan bantuan logistik, tenaga, atau dukungan moral tanpa membeda-bedakan suku maupun agama, karena kasih sayang Allah di dunia pun diberikan kepada seluruh ciptaan-Nya.",
+        wisdoms: [
+          "Menebarkan senyum, salam, dan kebaikan kepada semua makhluk tanpa pilih kasih.",
+          "Menyayangi anak yatim, fakir miskin, serta menjaga kelestarian hewan dan tumbuhan.",
+          "Memulai setiap aktivitas kebaikan dengan 'Bismillahirrahmanirrahim' agar diliputi rahmat-Nya."
+        ]
+      },
+      {
+        id: 2, arabic: "الرَّحِيمُ", latin: "Ar-Rahim", meaning: "Yang Maha Penyayang",
+        dalil: "\"Dan adalah Dia Maha Penyayang kepada orang-orang yang beriman.\" (QS. Al-Ahzab: 43)",
+        tadabbur: "Kasih sayang Allah yang khusus dan kekal bagi hamba-hamba-Nya yang beriman di dunia maupun di akhirat kelak.",
+        storyTitle: "Doa Penuh Harap Nabi Ibrahim a.s. untuk Keturunannya",
+        storyBody: "Ketika Nabi Ibrahim a.s. meninggalkan Siti Hajar dan bayi Ismail di lembah Makkah yang tandus atas perintah Allah, ia memanjatkan doa penuh keyakinan akan sifat Ar-Rahim Allah agar hati manusia dicondongkan menyayangi mereka dan mereka diberi rezeki buah-buahan. Allah pun membalas ketaatan dan iman mereka dengan memancarkan mata air Zamzam yang terus mengalir hingga hari kiamat sebagai bukti kasih sayang abadi bagi hamba yang beriman.",
+        caseTitle: "Membimbing Anggota Keluarga dengan Sabar dalam Ibadah",
+        caseProblem: "Seorang orang tua atau kakak merasa kesal karena adiknya sulit diajak shalat tepat waktu dan sering lalai dalam belajar.",
+        caseSolution: "Gunakan pendekatan kasih sayang yang tulus (Ar-Rahim), bukan bentakan. Ajak berdialog dari hati ke hati, doakan kebaikannya di sepertiga malam, dan berikan teladan lembut agar ia mencintai ibadah karena rasa nyaman, bukan keterpaksaan.",
+        wisdoms: [
+          "Mempererat ukhuwah Islamiyah dan saling mendoakan kebaikan sesama mukmin.",
+          "Menjadi pribadi yang pemaaf dan lembut tutur katanya kepada keluarga.",
+          "Bersyukur atas nikmat iman sebagai bentuk kasih sayang tertinggi dari Allah."
+        ]
+      },
+      {
+        id: 3, arabic: "الْمَلِكُ", latin: "Al-Malik", meaning: "Yang Maha Merajai",
+        dalil: "\"Maka Maha Tinggi Allah, Raja Yang Sebenarnya; tidak ada Tuhan selain Dia.\" (QS. Al-Mu'minun: 116)",
+        tadabbur: "Allah adalah Penguasa mutlak atas seluruh kerajaan langit dan bumi; tidak ada kekuasaan yang menandingi-Nya.",
+        storyTitle: "Keteguhan Nabi Sulaiman a.s. di Puncak Kekuasaan",
+        storyBody: "Nabi Sulaiman a.s. dianugerahi kerajaan terluas yang pernah ada—menundukkan angin, jin, dan memahami bahasa hewan. Namun, ketika mendengar seekor semut memperingatkan kawanannya agar tidak terinjak pasukan Sulaiman, beliau tersenyum lalu langsung berdoa: 'Ya Tuhanku, berilah aku ilham untuk tetap mensyukuri nikmat-Mu.' Ia sadar sepenuhnya bahwa kekuasaannya hanyalah titipan dari Al-Malik yang sejati.",
+        caseTitle: "Menjaga Amanah Jabatan dan Kepemimpinan di Kantor atau Organisasi",
+        caseProblem: "Seorang manajer atau ketua organisasi memiliki wewenang penuh menentukan anggaran dan promosi karyawan, sehingga muncul godaan untuk menyalahgunakan jabatan demi keuntungan pribadi.",
+        caseSolution: "Menyadari bahwa Allah adalah Al-Malik membuat seorang pemimpin merasa diawasi oleh Raja di atas segala raja. Ia akan menggunakan wewenangnya untuk menegakkan keadilan, menyejahterakan tim, dan menjauhi korupsi.",
+        wisdoms: [
+          "Tidak sombong ketika memiliki jabatan, harta, atau kekuasaan karena semuanya milik Allah.",
+          "Mengendalikan hawa nafsu agar diri kita menjadi 'raja' atas nafsu, bukan budaknya.",
+          "Hanya bergantung dan memohon pertolongan kepada Penguasa alam semesta."
+        ]
+      },
+      {
+        id: 4, arabic: "الْقُدُّوسُ", latin: "Al-Quddus", meaning: "Yang Maha Suci",
+        dalil: "\"Dialah Allah Yang tidak ada Tuhan selain Dia, Raja, Yang Maha Suci...\" (QS. Al-Hasyr: 23)",
+        tadabbur: "Allah Maha Suci dari segala kekurangan, cela, dan sifat-sifat yang tidak layak bagi keagungan-Nya.",
+        storyTitle: "Kesucian Hati Nabi Yusuf a.s. Menolak Godaan Maksiat",
+        storyBody: "Ketika Nabi Yusuf a.s. berada di istana Mesir dan diajak berbuat maksiat oleh istri penguasa di ruang tertutup, beliau menolaknya dengan tegas sambil berkata: 'Aku berlindung kepada Allah!' Beliau lebih memilih dipenjara daripada mengotori kesucian jiwa dan kehormatannya. Kesucian hati inilah yang membuat Allah memuliakan derajatnya.",
+        caseTitle: "Menjaga Kebersihan Hati dan Rezeki di Era Digital",
+        caseProblem: "Mudahnya akses konten negatif di media sosial serta maraknya praktik kecurangan kecil dalam transaksi daring sering dianggap hal lumrah.",
+        caseSolution: "Meneladani Al-Quddus mendorong seorang muslim menjaga kesucian mata, lisan, hati, serta memastikan setiap rupiah yang masuk ke rekeningnya bersih dan halal.",
+        wisdoms: [
+          "Menjaga kesucian lahiriah (wudhu, kebersihan pakaian & lingkungan) dan batiniah (ikhlas).",
+          "Membersihkan hati dari penyakit iri, dengki, riya, dan prasangka buruk.",
+          "Memperbanyak tasbih ('Subhanallah') untuk menyucikan Allah dari segala kekurangan."
+        ]
+      },
+      {
+        id: 5, arabic: "السَّلاَمُ", latin: "As-Salam", meaning: "Yang Maha Memberi Kesejahteraan",
+        dalil: "\"...Yang Maha Suci, Yang Maha Sejahtera, Yang Mengaruniakan keamanan...\" (QS. Al-Hasyr: 23)",
+        tadabbur: "Allah adalah sumber keselamatan dan kedamaian bagi seluruh makhluk-Nya di dunia dan di surga.",
+        storyTitle: "Perjanjian Hudaibiyah: Kebijaksanaan Rasulullah ﷺ Merawat Perdamaian",
+        storyBody: "Saat kaum Quraisy menghalangi rombongan umat Islam memasuki Makkah untuk umrah, Rasulullah ﷺ memilih jalur damai melalui Perjanjian Hudaibiyah meski beberapa poinnya tampak berat bagi kaum muslimin. Keputusan yang berlandaskan semangat As-Salam ini justru membuka pintu masuknya ribuan orang ke dalam Islam secara damai tanpa pertumpahan darah.",
+        caseTitle: "Meredam Konflik dan Ujaran Kebencian di Grup Keluarga atau Media Sosial",
+        caseProblem: "Terjadi perdebatan panas di grup percakapan keluarga atau kantor akibat perbedaan pandangan yang memicu saling sindir dan sakit hati.",
+        caseSolution: "Jadilah pembawa damai (As-Salam). Tenangkan suasana dengan kata-kata santun, ajak semua pihak saling memaafkan, dan hindari menyebarkan provokasi yang memecah belah.",
+        wisdoms: [
+          "Membiasakan mengucapkan salam ('Assalamu'alaikum') sebagai doa keselamatan bagi sesama.",
+          "Menjadi pribadi yang kehadirannya membuat orang lain merasa aman dari gangguan lisan dan tangan.",
+          "Memohon ketenangan batin kepada Allah saat hati dilanda kegelisahan."
+        ]
+      },
+      {
+        id: 6, arabic: "الْمُؤْمِنُ", latin: "Al-Mu'min", meaning: "Yang Maha Memberi Keamanan",
+        dalil: "\"...Yang Maha Sejahtera, Yang Mengaruniakan keamanan, Yang Maha Memelihara...\" (QS. Al-Hasyr: 23)",
+        tadabbur: "Allah menganugerahkan rasa aman di hati hamba-Nya dan membenarkan janji-janji-Nya kepada orang beriman.",
+        storyTitle: "Ketenangan Rasulullah ﷺ dan Abu Bakar r.a. di Gua Tsur",
+        storyBody: "Ketika pasukan pengejar Quraisy berdiri tepat di mulut Gua Tsur, Abu Bakar r.a. merasa cemas jika mereka menunduk dan melihat ke dalam gua. Namun Rasulullah ﷺ menenangkannya dengan penuh keyakinan: 'Janganlah engkau bersedih, sesungguhnya Allah bersama kita.' Allah pun menurunkan rasa aman (sakinah) ke dalam hati keduanya sehingga mereka selamat.",
+        caseTitle: "Menjadi Pribadi yang Dapat Dipercaya (Amanah) dalam Janji Bisnis",
+        caseProblem: "Seorang pelaku usaha atau pekerja lepas menerima pembayaran uang muka dari klien, namun tergoda menunda pekerjaan demi mengambil proyek lain.",
+        caseSolution: "Meneladani Al-Mu'min berarti memberikan rasa aman kepada orang lain melalui kejujuran dan ketepatan janji. Selesaikan amanah tepat waktu dengan kualitas terbaik.",
+        wisdoms: [
+          "Menjaga kepercayaan orang lain dan tidak pernah mengkhianati amanah.",
+          "Melindungi orang-orang lemah di sekitar kita agar merasa aman dan terlindungi.",
+          "Menghilangkan rasa cemas berlebihan dengan bertawakal kepada Allah."
+        ]
+      },
+      {
+        id: 7, arabic: "الْمُهَيْمِنُ", latin: "Al-Muhaimin", meaning: "Yang Maha Pemelihara",
+        dalil: "\"...Yang Mengaruniakan keamanan, Yang Maha Memelihara, Yang Maha Perkasa...\" (QS. Al-Hasyr: 23)",
+        tadabbur: "Allah mengawasi, menjaga, dan memelihara segala sesuatu di alam semesta dengan penuh ketelitian.",
+        storyTitle: "Penjagaan Allah atas Nabi Musa a.s. di Istana Fir'aun",
+        storyBody: "Di tengah perintah Fir'aun untuk membunuh setiap bayi laki-laki Bani Israil, Allah mengilhamkan ibu Nabi Musa untuk menghanyutkan bayinya di Sungai Nil. Dengan pemeliharaan Al-Muhaimin, peti bayi itu justru terdampar di istana Fir'aun, disayangi oleh istri Fir'aun, dan dikembalikan ke pelukan ibu kandungnya untuk disusui.",
+        caseTitle: "Membangun Kesadaran Self-Monitoring Saat Bekerja Jarak Jauh (Remote)",
+        caseProblem: "Saat bekerja atau belajar dari rumah tanpa pengawasan langsung atasan maupun guru, muncul rasa malas dan keinginan menunda tugas.",
+        caseSolution: "Ingatlah bahwa Al-Muhaimin senantiasa mengawasi setiap detik aktivitas kita. Disiplinlah bekerja dengan penuh integritas meski tidak ada mata manusia yang melihat.",
+        wisdoms: [
+          "Menumbuhkan sifat muraqabah (merasa selalu diawasi Allah) dalam kesendirian maupun keramaian.",
+          "Memelihara amanah ilmu, harta, kesehatan, dan lingkungan dengan penuh tanggung jawab.",
+          "Tenang menghadapi masa depan karena hidup kita berada dalam pemeliharaan-Nya."
+        ]
+      },
+      {
+        id: 8, arabic: "الْعَزِيزُ", latin: "Al-Aziz", meaning: "Yang Maha Perkasa",
+        dalil: "\"...Yang Maha Perkasa, Yang Maha Kuasa, Yang Memiliki segala keagungan...\" (QS. Al-Hasyr: 23)",
+        tadabbur: "Allah memiliki keperkasaan dan kemuliaan mutlak yang tidak dapat dikalahkan oleh siapa pun.",
+        storyTitle: "Kemuliaan Bilal bin Rabah r.a. di Tengah Siksaan",
+        storyBody: "Bilal bin Rabah r.a. ditindih batu besar di bawah terik matahari padang pasir Makkah agar meninggalkan Islam. Namun jiwanya yang bersandar pada Al-Aziz tidak tunduk sedikit pun; ia terus melafalkan 'Ahad... Ahad...'. Allah pun memuliakannya menjadi muazin pertama dalam sejarah Islam.",
+        caseTitle: "Mempertahankan Prinsip Kebenaran di Tengah Tekanan Lingkungan",
+        caseProblem: "Seorang mahasiswa atau karyawan diajak mengikuti budaya menyontek atau memanipulasi laporan keuangan agar dianggap kompak oleh kelompoknya.",
+        caseSolution: "Bersandarlah pada keperkasaan Al-Aziz. Tolak ajakan maksiat dengan santun namun tegas, karena kemuliaan sejati datang dari ketaatan kepada Allah, bukan dari pujian manusia.",
+        wisdoms: [
+          "Memiliki harga diri (izzah) sebagai seorang muslim sehingga tidak mudah menggadaikan iman.",
+          "Tidak takut terhadap intimidasi manusia selama berada di jalan kebenaran.",
+          "Menggunakan kekuatan fisik maupun pengaruh untuk membela kebenaran."
+        ]
+      },
+      {
+        id: 9, arabic: "الْجَبَّارُ", latin: "Al-Jabbar", meaning: "Yang Maha Gagah / Pemaksa",
+        dalil: "\"...Yang Maha Perkasa, Yang Maha Kuasa (Al-Jabbar), Yang Memiliki segala keagungan...\" (QS. Al-Hasyr: 23)",
+        tadabbur: "Kehendak Allah pasti terlaksana, dan Dia pula yang memulihkan hati yang hancur serta menolong hamba yang lemah.",
+        storyTitle: "Pulihnya Hati Rasulullah ﷺ Pasca Tahun Kesedihan ('Amul Huzni)",
+        storyBody: "Setelah wafatnya istri tercinta Khadijah r.a. dan paman pelindungnya Abu Thalib, ditambah penolakan penduduk Thaif, hati Rasulullah ﷺ diliputi duka mendalam. Allah Al-Jabbar (Yang Maha Memulihkan) menghibur dan menguatkan kembali jiwa beliau melalui peristiwa agung Isra' Mi'raj.",
+        caseTitle: "Bangkit dari Keterpurukan Kegagalan Usaha atau Kehilangan",
+        caseProblem: "Seseorang mengalami kebangkrutan usaha atau kehilangan orang tercinta sehingga merasa putus asa dan kehilangan semangat hidup.",
+        caseSolution: "Mengadu dan bersujudlah kepada Al-Jabbar. Mintalah agar Allah memulihkan hati yang patah, mengganti kerugian dengan keberkahan baru, dan tidak bersikap keras hati kepada sesama.",
+        wisdoms: [
+          "Menjauhi sifat sombong dan otoriter karena keperkasaan mutlak hanya milik Allah.",
+          "Menghibur dan menguatkan saudara yang sedang tertimpa duka atau musibah.",
+          "Yakin bahwa tidak ada luka batin yang tidak mampu disembuhkan oleh Allah."
+        ]
+      },
+      {
+        id: 10, arabic: "الْمُتَكَبِّرُ", latin: "Al-Mutakabbir", meaning: "Yang Maha Megah",
+        dalil: "\"...Yang Memiliki segala keagungan (Al-Mutakabbir), Maha Suci Allah dari apa yang mereka persekutukan.\" (QS. Al-Hasyr: 23)",
+        tadabbur: "Hanya Allah yang berhak menyandang kebesaran dan keagungan, jauh di atas segala sifat makhluk-Nya.",
+        storyTitle: "Kerendahan Hati Khalifah Umar bin Khattab r.a.",
+        storyBody: "Meski memimpin wilayah kekhalifahan yang membentang dari Persia hingga Mesir, Umar bin Khattab r.a. tetap mengenakan pakaian bertambal dan memikul sendiri karung gandum di punggungnya untuk seorang ibu dan anak-anaknya yang kelaparan di malam hari. Ia sadar kesombongan adalah selendang kebesaran Allah yang haram dikenakan manusia.",
+        caseTitle: "Menyikapi Pencapaian Akademik atau Kesuksesan Karier",
+        caseProblem: "Setelah meraih gelar tinggi atau promosi jabatan, seseorang mulai meremehkan pendapat bawahan atau orang yang berpendidikan lebih rendah.",
+        caseSolution: "Ingatlah sifat Al-Mutakabbir. Jadikan ilmu dan prestasi sebagai alasan untuk semakin rendah hati (tawadhu'), menghargai setiap orang, dan mengakui bahwa semua keberhasilan berasal dari pertolongan Allah.",
+        wisdoms: [
+          "Menghapus benih kesombongan (takabur) sekecil biji sawi pun dari dalam hati.",
+          "Menghormati setiap manusia tanpa memandang status sosial maupun kekayaan.",
+          "Mengagungkan kebesaran Allah dalam setiap takbir shalat dan dzikir."
+        ]
+      },
+      { id: 11, arabic: "الْخَالِقُ", latin: "Al-Khaliq", meaning: "Yang Maha Pencipta", dalil: "\"Dialah Allah Yang Menciptakan, Yang Mengadakan, Yang Membentuk Rupa...\" (QS. Al-Hasyr: 24)", tadabbur: "Allah menciptakan segala sesuatu dari ketiadaan tanpa contoh sebelumnya dengan perencanaan yang sempurna.", storyTitle: "Tadabbur Nabi Ibrahim a.s. Memperhatikan Ciptaan Langit", storyBody: "Nabi Ibrahim a.s. merenungi terbit dan tenggelamnya bintang, bulan, serta matahari untuk membuktikan kepada kaumnya bahwa semua benda langit itu hanyalah makhluk ciptaan, sedangkan Pencipta sejati adalah Al-Khaliq yang kekal dan mengatur seluruh semesta.", caseTitle: "Menumbuhkan Kreativitas dan Inovasi Positif dalam Pekerjaan", caseProblem: "Seorang pelajar atau pekerja merasa buntu ide saat diminta merancang solusi proyek yang bermanfaat bagi masyarakat.", caseSolution: "Berdoalah kepada Al-Khaliq memohon ilham kebaikan, amati keteraturan alam ciptaan-Nya, lalu ciptakan karya yang orisinal dan bermanfaat bagi sesama.", wisdoms: ["Merenungi keajaiban ciptaan Allah di alam semesta untuk memperkuat keimanan.", "Memanfaatkan akal untuk menciptakan karya produktif dan bermanfaat.", "Tidak merusak alam semesta yang telah diciptakan Allah dengan sempurna."] },
+      { id: 12, arabic: "الْبَارِئُ", latin: "Al-Bari'", meaning: "Yang Maha Melepaskan / Membentuk", dalil: "\"Dialah Allah Yang Menciptakan, Yang Mengadakan (Al-Bari')...\" (QS. Al-Hasyr: 24)", tadabbur: "Allah mewujudkan ciptaan-Nya dengan proporsi yang seimbang, serasi, dan bebas dari cacat.", storyTitle: "Kesabaran Nabi Ayyub a.s. hingga Tubuhnya Dipulihkan Sempurna", storyBody: "Setelah bertahun-tahun diuji dengan penyakit berat hingga seluruh harta dan fisiknya melemah, Nabi Ayyub a.s. tetap berbaik sangka kepada Allah. Al-Bari' kemudian memerintahkannya menghentakkan kaki ke tanah hingga memancar air sejuk yang menyembuhkan dan memulihkan tubuhnya dengan sempurna.", caseTitle: "Menjaga Kesehatan Tubuh dan Keseimbangan Hidup", caseProblem: "Kebiasaan begadang dan pola makan tidak teratur membuat seseorang sering sakit dan lalai menjalankan tanggung jawab.", caseSolution: "Hargai kesempurnaan rancangan tubuh pemberian Al-Bari' dengan menerapkan pola hidup sehat, tidur cukup, dan bekerja secara seimbang.", wisdoms: ["Mensyukuri kesehatan dan kelengkapan fungsi anggota tubuh setiap hari.", "Melakukan pekerjaan secara rapi, terstruktur, dan tuntas.", "Yakin bahwa Allah mampu memperbaiki keadaan hidup yang tampak berantakan."] },
+      { id: 13, arabic: "الْمُصَوِّرُ", latin: "Al-Mushawwir", meaning: "Yang Maha Membentuk Rupa", dalil: "\"Dialah yang membentuk kamu dalam rahim sebagaimana dikehendaki-Nya.\" (QS. Ali 'Imran: 6)", tadabbur: "Allah memberikan rupa, bentuk, dan ciri khas yang unik bagi setiap makhluk ciptaan-Nya.", storyTitle: "Kisah Julaybib r.a. yang Mulia di Sisi Rasulullah ﷺ", storyBody: "Julaybib r.a. adalah sahabat yang berpenampilan sederhana dan sering dipandang sebelah mata oleh masyarakat Madinah. Namun Rasulullah ﷺ memuliakannya, menikahkannya dengan wanita salihah, dan bersabda saat ia syahid: 'Ia bagian dariku dan aku bagian darinya.' Allah Al-Mushawwir menilai ketakwaan hati, bukan rupa fisik.", caseTitle: "Mengatasi Rasa Tidak Percaya Diri (Insecurity) dan Body Shaming", caseProblem: "Standar kecantikan di media sosial sering membuat remaja merasa rendah diri atau mengejek penampilan fisik orang lain.", caseSolution: "Pahami bahwa setiap wajah dan sidik jari adalah karya seni unik dari Al-Mushawwir. Syukuri keunikan diri sendiri dan haramkan menghina fisik siapa pun.", wisdoms: ["Berhenti membandingkan fisik diri dengan orang lain dan syukuri keunikan diri.", "Menghiasi akhlak agar kecantikan batin terpancar lebih indah daripada rupa lahir.", "Menghormati keberagaman suku, warna kulit, dan ciri fisik sesama manusia."] },
+      { id: 14, arabic: "الْغَفَّارُ", latin: "Al-Ghaffar", meaning: "Yang Maha Pengampun", dalil: "\"Maka aku katakan kepada mereka: 'Mohonlah ampun kepada Tuhanmu, sesungguhnya Dia adalah Maha Pengampun.'\" (QS. Nuh: 10)", tadabbur: "Allah senantiasa menutupi dosa dan mengampuni hamba-Nya yang bertaubat berulang kali.", storyTitle: "Taubat Nabi Adam a.s. dan Hawa Setelah Tergelincir", storyBody: "Ketika Nabi Adam a.s. dan Hawa memakan buah terlarang akibat tipu daya iblis, keduanya tidak berputus asa melainkan langsung mengakui kesalahan dengan doa 'Rabbana zhalamna anfusana...'. Allah Al-Ghaffar pun menerima taubat keduanya dan membimbing mereka kembali.", caseTitle: "Bangkit Setelah Melakukan Kesalahan Masa Lalu", caseProblem: "Seseorang merasa dirinya terlalu kotor dan berdosa sehingga enggan kembali ke masjid atau memperbaiki diri.", caseSolution: "Seberapapun besar dosa, ampunan Al-Ghaffar jauh lebih luas. Segera shalat taubat, tinggalkan lingkungan buruk, dan tutup kesalahan lama dengan amal saleh baru.", wisdoms: ["Tidak pernah berputus asa dari rahmat dan ampunan Allah.", "Menutupi aib saudara sesama muslim sebagaimana Allah menutupi aib kita.", "Memperbanyak istighfar di setiap waktu luang."] },
+      { id: 15, arabic: "الْقَهَّارُ", latin: "Al-Qahhar", meaning: "Yang Maha Menundukkan", dalil: "\"...Dan Dialah Allah Yang Maha Esa lagi Maha Mengalahkan (Al-Qahhar).\" (QS. Ar-Ra'd: 16)", tadabbur: "Seluruh makhluk tunduk di bawah kekuasaan dan kehendak Allah tanpa ada yang mampu menolak.", storyTitle: "Runtuhnya Kesombongan Raja Namrud oleh Seekor Nyamuk", storyBody: "Raja Namrud mengaku sebagai tuhan dan menantang Nabi Ibrahim a.s. dengan pasukan besarnya. Namun Allah Al-Qahhar menundukkan kesombongannya cukup melalui seekor nyamuk kecil yang masuk ke kepalanya hingga ia binasa tak berdaya.", caseTitle: "Menundukkan Ego dan Amarah Saat Terjadi Perselisihan", caseProblem: "Saat berargumen dengan pasangan atau rekan kerja, ego mendorong kita untuk terus memaksakan pendapat meski tahu kita keliru.", caseSolution: "Tundukkan ego di hadapan Al-Qahhar. Mengakui kesalahan dan mengalah demi kebaikan bukanlah kelemahan, melainkan kemenangan melawan hawa nafsu.", wisdoms: ["Menundukkan hawa nafsu, amarah, dan sifat sombong di bawah aturan syariat.", "Tidak takut menghadapi kezaliman karena penguasa zalim pasti tunduk di hadapan Allah.", "Merendahkan hati saat bersujud mengingat keperkasaan Allah."] },
+      { id: 16, arabic: "الْوَهَّابُ", latin: "Al-Wahhab", meaning: "Yang Maha Pemberi Karunia", dalil: "\"...Sesungguhnya Engkaulah Maha Pemberi (karunia).\" (QS. Ali 'Imran: 8)", tadabbur: "Allah memberi karunia dan nikmat secara terus-menerus tanpa mengharap balasan apa pun.", storyTitle: "Anugerah Nabi Yahya a.s. bagi Nabi Zakariya a.s. di Usia Senja", storyBody: "Meski rambutnya telah memutih dan istrinya mandul, Nabi Zakariya a.s. tidak berhenti berdoa memohon keturunan penerus dakwah. Allah Al-Wahhab mengabulkan doanya dengan menganugerahkan putra saleh bernama Yahya.", caseTitle: "Berbagi Ilmu dan Rezeki Tanpa Mengharap Pamrih", caseProblem: "Seseorang enggan membantu rekan atau bersedekah karena merasa orang tersebut tidak akan bisa membalas kebaikannya.", caseSolution: "Teladani sifat Al-Wahhab dengan memberi secara tulus tanpa pamrih. Niatkan setiap pemberian semata-mata mengharap ridha Allah.", wisdoms: ["Bersedekah secara rutin tanpa menunggu kaya dan tanpa mengharap pujian.", "Mensyukuri karunia kesehatan, keluarga, dan hidayah yang diberikan secara cuma-cuma.", "Berdoa dengan penuh keyakinan meski keinginan kita tampak mustahil secara hitungan manusia."] },
+      { id: 17, arabic: "الرَّزَّاقُ", latin: "Ar-Razzaq", meaning: "Yang Maha Pemberi Rezeki", dalil: "\"Sesungguhnya Allah Dialah Maha Pemberi rezeki Yang Mempunyai Kekuatan lagi Sangat Kokoh.\" (QS. Adz-Dzariyat: 58)", tadabbur: "Allah menjamin dan membagi rezeki lahir maupun batin bagi setiap makhluk hidup.", storyTitle: "Rezeki Buah-Buahan Segar bagi Siti Maryam di Mihrab", storyBody: "Setiap kali Nabi Zakariya a.s. masuk ke mihrab tempat Siti Maryam beribadah, beliau selalu mendapati makanan dan buah-buahan musim panas di musim dingin. Maryam menjawab: 'Itu dari sisi Allah. Sesungguhnya Allah memberi rezeki kepada siapa yang dikehendaki-Nya tanpa hisab.'", caseTitle: "Menghadapi Pemutusan Hubungan Kerja (PHK) atau Sepinya Pelanggan", caseProblem: "Seorang kepala keluarga cemas kehilangan pekerjaan dan takut tidak mampu menafkahi anak istrinya.", caseSolution: "Yakini bahwa perusahaan hanyalah perantara, sedangkan pemberi rezeki sejati adalah Ar-Razzaq. Perbaiki ikhtiar, perbanyak istighfar, dan jemput rezeki dengan cara halal.", wisdoms: ["Menjemput rezeki dengan ikhtiar maksimal dan cara yang halal.", "Memahami bahwa rezeki tidak hanya berupa uang, tetapi juga kesehatan, ilmu, dan ketenangan.", "Gemar berbagi makanan kepada tetangga dan orang membutuhkan."] },
+      { id: 18, arabic: "الْفَتَّاحُ", latin: "Al-Fattah", meaning: "Yang Maha Pembuka Rahmat", dalil: "\"...Dan Dialah Maha Pemberi keputusan lagi Maha Mengetahui.\" (QS. Saba': 26)", tadabbur: "Allah membukakan pintu-pintu kebaikan, jalan keluar dari kesulitan, dan cahaya kebenaran.", storyTitle: "Fathu Makkah: Dibukanya Kota Makkah Tanpa Pertumpahan Darah", storyBody: "Setelah bertahun-tahun diusir dan diperangi kaum Quraisy, Allah Al-Fattah membukakan pintu kemenangan bagi Rasulullah ﷺ dan 10.000 sahabat untuk memasuki Makkah dengan damai serta membersihkan Ka'bah dari berhala.", caseTitle: "Mencari Jalan Keluar Saat Mengalami Kebuntuan Masalah Hidup", caseProblem: "Seorang mahasiswa tingkat akhir atau pengusaha merasa semua pintu solusi tertutup saat menghadapi masalah berat.", caseSolution: "Ketuk pintu langit dengan shalat malam dan doa 'Ya Fattah'. Tetap melangkah mencari peluang baik karena Allah mampu membuka jalan dari arah yang tidak disangka.", wisdoms: ["Membuka pintu maaf dan pintu silaturahmi kepada kerabat yang sempat renggang.", "Menjadi pribadi yang memudahkan urusan orang lain agar Allah memudahkan urusan kita.", "Optimis bahwa di balik setiap kesulitan selalu ada jalan keluar."] },
+      { id: 19, arabic: "اَلْعَلِيْمُ", latin: "Al-Alim", meaning: "Yang Maha Mengetahui", dalil: "\"...Dan Allah Maha Mengetahui segala sesuatu.\" (QS. Al-Baqarah: 282)", tadabbur: "Ilmu Allah meliputi segala yang tampak maupun tersembunyi, masa lalu, kini, dan yang akan datang.", storyTitle: "Kisah Pertemuan Nabi Musa a.s. dan Nabi Khidir a.s.", storyBody: "Nabi Musa a.s. belajar dari Nabi Khidir a.s. bahwa di balik peristiwa yang tampak merugikan—seperti perahu yang dilubangi—terdapat hikmah penyelamatan dari raja zalim. Ilmu Al-Alim melampaui keterbatasan pandangan manusia.", caseTitle: "Menjaga Kejujuran Akademik dan Integritas Informasi", caseProblem: "Tersedia celah untuk menyontek saat ujian daring atau menyebarkan berita yang belum jelas kebenarannya.", caseSolution: "Sadarilah bahwa Al-Alim mengetahui isi hati dan perbuatan tersembunyi kita. Utamakan kejujuran dalam belajar dan tabayyun sebelum menyebarkan informasi.", wisdoms: ["Terus menuntut ilmu sepanjang hayat dengan penuh kerendahan hati.", "Berbaik sangka atas takdir Allah karena Allah lebih tahu apa yang terbaik bagi kita.", "Menjaga niat ikhlas karena Allah Maha Mengetahui isi hati."] },
+      { id: 20, arabic: "الْقَابِضُ", latin: "Al-Qabidh", meaning: "Yang Maha Menyempitkan", dalil: "\"...Dan Allah menyempitkan dan melapangkan (rezeki) dan kepada-Nya-lah kamu dikembalikan.\" (QS. Al-Baqarah: 245)", tadabbur: "Allah menyempitkan rezeki atau menguji hamba-Nya sesuai hikmah dan kebijaksanaan-Nya.", storyTitle: "Kesabaran Para Sahabat Saat Pemboikotan Ekonomi di Lembah Abu Thalib", storyBody: "Selama tiga tahun kaum muslimin diboikot hingga terpaksa memakan dedaunan kering. Ujian penyempitan rezeki ini justru menempa keimanan para sahabat menjadi kokoh bagai baja sebelum datangnya pertolongan besar.", caseTitle: "Mengelola Keuangan Keluarga Saat Kondisi Ekonomi Menurun", caseProblem: "Pendapatan bulanan berkurang drastis sementara kebutuhan hidup tetap berjalan.", caseSolution: "Sikapi fase Al-Qabidh dengan sabar, evaluasi gaya hidup agar lebih hemat, hentikan pengeluaran konsumtif, dan perbanyak doa agar diberi kecukupan.", wisdoms: ["Bersabar dan tidak mengeluh saat diuji dengan kesempitan harta atau waktu.", "Melatih hidup sederhana (qana'ah) dan tidak boros saat lapang.", "Menyadari bahwa kesempitan dunia sering kali menyelamatkan hamba dari kelalaian."] },
+      { id: 21, arabic: "الْبَاسِطُ", latin: "Al-Basith", meaning: "Yang Maha Melapangkan", dalil: "\"Allah meluaskan rezeki dan menyempitkannya bagi siapa yang Dia kehendaki.\" (QS. Ar-Ra'd: 26)", tadabbur: "Allah melapangkan rezeki, hati, dan rahmat bagi siapa saja yang dikehendaki-Nya.", storyTitle: "Kedermawanan Abdurrahman bin Auf r.a. di Madinah", storyBody: "Tiba di Madinah tanpa membawa harta setelah hijrah, Abdurrahman bin Auf r.a. hanya meminta ditunjukkan arah pasar. Dengan kerja keras dan kejujuran, Al-Basith melapangkan usahanya hingga ia mampu menyedekahkan ratusan unta beserta muatannya di jalan Allah.", caseTitle: "Memanfaatkan Kelapangan Harta dan Waktu untuk Kebaikan", caseProblem: "Ketika bisnis sedang ramai dan bonus berlimpah, seseorang tergoda menumpuk harta atau berfoya-foya.", caseSolution: "Syukuri nikmat Al-Basith dengan memperbesar porsi sedekah, membantu modal usaha kerabat, dan melapangkan dada saat menghadapi perbedaan.", wisdoms: ["Berlapang dada dalam menerima nasihat dan memaafkan kesalahan orang lain.", "Menggunakan kelapangan rezeki sebagai sarana investasi amal jariyah.", "Memohon kelapangan hati ('Rabbisyrah li shadri') sebelum memulai tugas penting."] },
+      { id: 22, arabic: "الْخَافِضُ", latin: "Al-Khafidh", meaning: "Yang Maha Merendahkan", dalil: "\"(Kejadian itu) merendahkan (satu golongan) dan meninggikan (golongan yang lain).\" (QS. Al-Waqi'ah: 3)", tadabbur: "Allah merendahkan derajat orang-orang yang sombong dan ingkar terhadap kebenaran.", storyTitle: "Tenggelamnya Qarun Beserta Seluruh Harta Kebanggaannya", storyBody: "Qarun membanggakan kunci-kunci gudang hartanya dan menolak nasihat kaumnya untuk bersyukur. Al-Khafidh pun menenggelamkan Qarun beserta istana dan hartanya ke dalam perut bumi sebagai pelajaran bagi orang-orang yang angkuh.", caseTitle: "Menjauhi Sifat Pamer (Flexing) Kekayaan di Media Sosial", caseProblem: "Budaya memamerkan barang mewah demi merendahkan orang lain semakin marak di lingkungan pergaulan.", caseSolution: "Ingatlah bahwa Allah Al-Khafidh sanggup merendahkan siapa saja yang sombong dalam sekejap. Jaga kerendahan hati dan gunakan harta secara bijak.", wisdoms: ["Menjauhi sikap meremehkan orang miskin atau orang yang berstatus lebih rendah.", "Menyadari bahwa kemuliaan sejati tidak diukur dari materi.", "Selalu merendahkan diri di hadapan Allah dalam doa dan sujud."] },
+      { id: 23, arabic: "الرَّافِعُ", latin: "Ar-Rafi'", meaning: "Yang Maha Meninggikan", dalil: "\"...Allah akan meninggikan orang-orang yang beriman di antaramu dan orang-orang yang diberi ilmu beberapa derajat.\" (QS. Al-Mujadilah: 11)", tadabbur: "Allah meninggikan derajat orang-orang yang beriman, berilmu, dan bertakwa kepada-Nya.", storyTitle: "Diangkatnya Derajat Imam Al-Bukhari Melalui Ketekunan Ilmu", storyBody: "Sejak kecil yatim dan sempat mengalami gangguan penglihatan, Muhammad bin Ismail Al-Bukhari tekun menghafal dan meneliti hadis dengan penuh kehati-hatian. Allah Ar-Rafi' mengangkat derajatnya sehingga kitab Shahih Al-Bukhari menjadi rujukan paling mulia setelah Al-Qur'an.", caseTitle: "Kesungguhan Menuntut Ilmu dan Meningkatkan Kompetensi Diri", caseProblem: "Seorang pelajar merasa lelah belajar dan tergoda mencari jalan pintas tanpa menguasai ilmu dengan sungguh-sungguh.", caseSolution: "Tekunlah menuntut ilmu dengan niat ibadah, karena Ar-Rafi' berjanji mengangkat derajat orang-orang beriman dan berilmu di dunia maupun akhirat.", wisdoms: ["Bersungguh-sungguh dalam menuntut ilmu agama maupun ilmu dunia yang bermanfaat.", "Menghormati guru, ulama, dan kedua orang tua sebagai jalan ditinggikannya derajat.", "Menjaga ketakwaan sebagai standar kemuliaan tertinggi di sisi Allah."] },
+      { id: 24, arabic: "الْمُعِزُّ", latin: "Al-Mu'izz", meaning: "Yang Maha Memuliakan", dalil: "\"...Engkau muliakan orang yang Engkau kehendaki dan Engkau hinakan orang yang Engkau kehendaki...\" (QS. Ali 'Imran: 26)", tadabbur: "Allah menganugerahkan kemuliaan dan kehormatan kepada hamba-hamba yang taat kepada-Nya.", storyTitle: "Kemuliaan Salman Al-Farisi r.a. sebagai Keluarga Nabi ﷺ", storyBody: "Salman Al-Farisi menempuh perjalanan panjang lintas negeri demi mencari kebenaran hingga sempat menjadi budak. Setelah memeluk Islam dan mengusulkan strategi parit pada Perang Khandaq, Al-Mu'izz memuliakannya hingga Nabi ﷺ bersabda: 'Salman termasuk bagian dari keluarga kami (Ahlul Bait).'", caseTitle: "Menjaga Kehormatan Diri Tanpa Menjilat Kekuasaan", caseProblem: "Demi mendapatkan promosi jabatan, seseorang tergoda mengorbankan prinsip kejujuran dan menjilat atasan.", caseSolution: "Mintalah kemuliaan hanya kepada Al-Mu'izz melalui prestasi kerja yang jujur dan akhlak mulia, bukan dengan cara yang merendahkan martabat iman.", wisdoms: ["Mencari kemuliaan melalui ketaatan kepada Allah, bukan melalui maksiat.", "Memuliakan tamu, tetangga, dan orang tua dalam kehidupan sehari-hari.", "Tidak minder dengan kesederhanaan hidup selama menjaga kehormatan diri."] },
+      { id: 25, arabic: "المُذِلُّ", latin: "Al-Mudzill", meaning: "Yang Maha Menghinakan", dalil: "\"...dan Engkau hinakan orang yang Engkau kehendaki. Di tangan Engkaulah segala kebajikan.\" (QS. Ali 'Imran: 26)", tadabbur: "Allah menimpakan kehinaan kepada siapa pun yang berpaling dan menentang perintah-Nya.", storyTitle: "Kehinaan Abu Lahab yang Menentang Dakwah Kebenaran", storyBody: "Meski memiliki kedudukan terpandang dan kekayaan di suku Quraisy, Abu Lahab memilih menggunakan hartanya untuk menghalangi dakwah Rasulullah ﷺ. Allah Al-Mudzill mengabadikan kehinaannya dalam Surah Al-Lahab hingga akhir zaman.", caseTitle: "Menghindari Perbuatan Zalim dan Mengambil Hak Orang Lain", caseProblem: "Seseorang merasa aman melakukan penipuan atau memakan harta anak yatim karena tidak tersentuh hukum manusia.", caseSolution: "Takutlah kepada Al-Mudzill yang sanggup menimpakan kehinaan di dunia dan akhirat bagi pelaku kezaliman. Kembalikan hak orang lain sebelum terlambat.", wisdoms: ["Berlindung kepada Allah dari kehinaan akibat perbuatan dosa dan kemaksiatan.", "Tidak pernah menzalimi atau mempermalukan sesama manusia.", "Bersegera bertaubat jika pernah melanggar hak orang lain."] },
+      { id: 26, arabic: "السَّمِيعُ", latin: "As-Sami'", meaning: "Yang Maha Mendengar", dalil: "\"...Sesungguhnya Allah Maha Mendengar lagi Maha Mengetahui.\" (QS. Al-Baqarah: 256)", tadabbur: "Allah mendengar setiap bisikan hati, doa lirih, maupun suara di seluruh penjuru alam.", storyTitle: "Dikabulkannya Pengaduan Khaulah binti Tsa'labah", storyBody: "Ketika Khaulah mengadukan persoalan rumah tangganya kepada Rasulullah ﷺ dengan suara lirih di sudut ruangan, Aisyah r.a. yang berada di kamar sebelah bahkan tidak mendengar seluruh ucapannya. Namun Allah As-Sami' langsung menurunkan ayat-ayat pertama Surah Al-Mujadilah sebagai jawaban atas doanya.", caseTitle: "Menjaga Lisan dari Ghibah dan Kata-Kata Kasar", caseProblem: "Dalam pergaulan sehari-hari, obrolan santai sering bergeser menjadi pembicaraan yang menggunjing keburukan orang lain.", caseSolution: "Ingatlah bahwa As-Sami' mendengar setiap kata yang keluar dari mulut kita. Alihkan pembicaraan ke topik yang bermanfaat atau pilihlah diam yang menenangkan.", wisdoms: ["Berdoa dengan suara lembut dan penuh keyakinan karena Allah Maha Mendengar.", "Menjaga lisan dari dusta, ghibah, fitnah, dan ucapan yang menyakiti hati.", "Menjadi pendengar yang baik dan empatik saat saudara kita berkeluh kesah."] },
+      { id: 27, arabic: "الْبَصِيرُ", latin: "Al-Bashir", meaning: "Yang Maha Melihat", dalil: "\"...Sesungguhnya Dia Maha Melihat hamba-hamba-Nya.\" (QS. Asy-Syura: 27)", tadabbur: "Penglihatan Allah menembus segala sesuatu, sekecil apa pun, bahkan dalam kegelapan malam.", storyTitle: "Kejujuran Gadis Penjual Susu di Masa Khalifah Umar r.a.", storyBody: "Ketika sang ibu menyuruh mencampur susu dengan air agar untung lebih banyak karena Khalifah Umar tidak melihat, sang gadis menjawab: 'Jika Umar tidak melihat kita, sesungguhnya Tuhannya Umar (Al-Bashir) pasti melihat kita.' Kejujuran ini membuat Umar menobatkannya sebagai menantu yang mulia.", caseTitle: "Menjaga Konsistensi Amal Baik Meski Tanpa Pujian Orang Lain", caseProblem: "Seseorang merasa kecewa karena kerja keras dan kebaikannya di kantor tidak dilihat atau diapresiasi oleh atasan.", caseSolution: "Tenangkan hati dengan mengingat Al-Bashir. Tidak ada satu pun keringat kebaikan dan amal tersembunyi yang luput dari pandangan dan balasan Allah.", wisdoms: ["Menjaga perilaku terpuji baik saat dilihat orang maupun saat sendirian.", "Menjaga pandangan mata dari hal-hal yang diharamkan Allah.", "Ikhlas beramal tanpa mengharap pengakuan atau tepuk tangan manusia."] },
+      { id: 28, arabic: "الْحَكَمُ", latin: "Al-Hakam", meaning: "Yang Maha Menetapkan Hukum", dalil: "\"Maka patutkah aku mencari hakim selain daripada Allah...\" (QS. Al-An'am: 114)", tadabbur: "Allah adalah Hakim yang paling adil; keputusan-Nya tidak pernah keliru atau berat sebelah.", storyTitle: "Kebijaksanaan Nabi Dawud a.s. dan Nabi Sulaiman a.s. Memutus Perkara", storyBody: "Ketika dua orang bersengketa tentang kebun yang dirusak kambing, Nabi Sulaiman a.s. memberikan keputusan yang sangat adil dan solutif bagi kedua belah pihak atas bimbingan Al-Hakam, sehingga hak pemilik kebun pulih tanpa merugikan pemilik kambing.", caseTitle: "Menyelesaikan Perselisihan dengan Musyawarah yang Adil", caseProblem: "Terjadi perselisihan pembagian warisan atau kerja sama bisnis antar saudara.", caseSolution: "Kembalikan penyelesaian masalah kepada aturan hukum Allah (Al-Hakam) dengan kepala dingin, tanpa memihak salah satu pihak secara tidak adil.", wisdoms: ["Rida dan patuh terhadap ketentuan hukum syariat dalam seluruh aspek kehidupan.", "Bersikap objektif dan tidak memihak saat diminta menengahi perselisihan.", "Menghindari keputusan tergesa-gesa saat sedang diliputi amarah."] },
+      { id: 29, arabic: "الْعَدْلُ", latin: "Al-Adl", meaning: "Yang Maha Adil", dalil: "\"Telah sempurnalah kalimat Tuhanmu (Al-Qur'an) sebagai kalimat yang benar dan adil.\" (QS. Al-An'am: 115)", tadabbur: "Allah tidak pernah menzalimi hamba-Nya sedikit pun; setiap amal dibalas dengan keadilan sempurna.", storyTitle: "Keadilan Khalifah Ali bin Abi Thalib r.a. di Depan Hakim Syuraih", storyBody: "Saat baju besi Khalifah Ali r.a. ditemukan pada seorang warga Yahudi, beliau membawanya ke pengadilan. Karena Ali tidak memiliki saksi selain putranya sendiri, Hakim Syuraih memenangkan warga Yahudi tersebut. Kagum melihat keadilan Islam yang tidak pandang bulu, warga tersebut akhirnya memeluk Islam.", caseTitle: "Bersikap Adil terhadap Anak-Anak dan Anggota Keluarga", caseProblem: "Orang tua tanpa sadar lebih memanjakan satu anak dibandingkan saudaranya sehingga memicu kecemburuan di rumah.", caseSolution: "Terapkan prinsip Al-Adl dengan memberikan perhatian, kasih sayang, dan hak yang proporsional kepada setiap anak dan anggota keluarga.", wisdoms: ["Berlaku adil dalam ucapan, penilaian, dan pembagian hak kepada siapa pun.", "Tidak membalas kebencian dengan kezaliman yang melampaui batas.", "Meyakini bahwa seluruh ketetapan takdir Allah mengandung keadilan sempurna."] },
+      { id: 30, arabic: "اللَّطِيفُ", latin: "Al-Lathif", meaning: "Yang Maha Lembut", dalil: "\"Sesungguhnya Tuhanku Maha Lembut terhadap apa yang Dia kehendaki.\" (QS. Yusuf: 100)", tadabbur: "Allah mengurus hamba-Nya dengan kelembutan yang halus, sering kali melalui cara yang tak terduga.", storyTitle: "Jalan Tak Terduga Nabi Yusuf a.s. dari Sumur Menuju Istana", storyBody: "Dibuang ke dasar sumur oleh saudara-saudaranya dan difitnah hingga dipenjara bertahun-tahun tampak seperti musibah besar. Namun melalui rangkaian peristiwa yang sangat halus diatur oleh Al-Lathif, jalan itulah yang mengantarkan Nabi Yusuf menjadi bendahara negeri Mesir dan menyelamatkan keluarganya dari kelaparan.", caseTitle: "Menyikapi Rencana yang Tertunda atau Batal", caseProblem: "Seseorang ketinggalan jadwal keberangkatan atau gagal diterima di tempat kerja impian sehingga merasa kecewa.", caseSolution: "Percayalah pada kelembutan pengaturan Al-Lathif. Sering kali penundaan atau kegagalan kecil adalah cara halus Allah melindungi kita dari bahaya yang tidak kita ketahui.", wisdoms: ["Bertutur kata lembut dan santun kepada orang tua, pasangan, anak, dan sesama.", "Melihat hikmah tersembunyi di balik setiap peristiwa hidup yang tidak sesuai rencana.", "Menolong sesama dengan cara yang halus tanpa melukai harga diri penerima."] },
+      { id: 31, arabic: "الْخَبِيرُ", latin: "Al-Khabir", meaning: "Yang Maha Mengenal / Waspada", dalil: "\"...Dan Dialah Yang Maha Bijaksana lagi Maha Mengetahui (Al-Khabir).\" (QS. Al-An'am: 18)", tadabbur: "Allah mengetahui hakikat terdalam dan rahasia di balik setiap peristiwa dan niat manusia.", storyTitle: "Terbongkarnya Niat Tersembunyi Kaum Munafik Masjid Dhirar", storyBody: "Sekelompok orang munafik membangun bangunan bernama Masjid Dhirar dengan dalih ibadah, padahal tujuannya memecah belah kaum muslimin. Allah Al-Khabir menyingkap niat tersembunyi mereka kepada Rasulullah ﷺ sehingga umat Islam selamat dari makar tersebut.", caseTitle: "Mengevaluasi Niat Sebelum Beramal dan Bekerja", caseProblem: "Saat melakukan kegiatan sosial atau berbagi, muncul keinginan tersembunyi agar dipuji dan dianggap dermawan oleh orang lain.", caseSolution: "Luruskan niat di hadapan Al-Khabir sebelum dan sesudah beramal, karena Allah menilai hakikat ketulusan batin di balik setiap tindakan lahir.", wisdoms: ["Senantiasa memperbarui dan meluruskan niat ikhlas semata-mata karena Allah.", "Waspada dan teliti sebelum mengambil keputusan penting.", "Berserah diri kepada Allah dalam memilih pilihan hidup terbaik melalui istikharah."] },
+      { id: 32, arabic: "الْحَلِيمُ", latin: "Al-Halim", meaning: "Yang Maha Penyantun", dalil: "\"...Dan ketahuilah bahwa Allah Maha Pengampun lagi Maha Penyantun.\" (QS. Al-Baqarah: 235)", tadabbur: "Allah tidak tergesa-gesa menghukum hamba yang berdosa, melainkan memberi kesempatan untuk bertaubat.", storyTitle: "Kesantunan Rasulullah ﷺ Menghadapi Penduduk Thaif", storyBody: "Ketika Rasulullah ﷺ berdakwah ke Thaif, beliau dilempari batu hingga kakinya berdarah. Malaikat penjaga gunung menawarkan untuk menimpakan gunung kepada mereka, namun Nabi yang meneladani Al-Halim menolak dan justru mendoakan agar kelak lahir keturunan mereka yang menyembah Allah.", caseTitle: "Menahan Amarah Saat Menghadapi Kesalahan Bawahan atau Pelayan", caseProblem: "Seorang pramusaji atau rekan kerja tidak sengaja menumpahkan minuman atau melakukan kesalahan teknis.", caseSolution: "Tahan ledakan amarah dan terapkan sifat Al-Halim. Maafkan kesalahannya dengan santun dan berikan arahan perbaikan tanpa mempermalukannya di depan umum.", wisdoms: ["Mengendalikan amarah dan tidak membalas keburukan dengan kemarahan serupa.", "Memberikan kesempatan kedua bagi orang lain untuk memperbaiki kesalahannya.", "Bersegera bertaubat memanfaatkan kesempatan hidup yang masih Allah berikan."] },
+      { id: 33, arabic: "الْعَظِيمُ", latin: "Al-Azhim", meaning: "Yang Maha Agung", dalil: "\"...Dan Allah Maha Tinggi lagi Maha Agung.\" (QS. Al-Baqarah: 255)", tadabbur: "Keagungan Allah melampaui batas pemahaman akal manusia dan segala kebesaran di semesta.", storyTitle: "Pengagungan Nabi Musa a.s. di Bukit Thur", storyBody: "Ketika Nabi Musa a.s. memohon untuk melihat Allah secara langsung, Allah menampakkan sedikit cahaya keagungan-Nya pada sebuah gunung hingga gunung itu hancur luluh dan Musa jatuh pingsan. Tersadarlah beliau betapa agungnya Al-Azhim.", caseTitle: "Mengagungkan Syiar Allah dalam Ibadah Sehari-Hari", caseProblem: "Rutinitas ibadah seperti shalat dan membaca Al-Qur'an terkadang dilakukan terburu-buru tanpa penghayatan.", caseSolution: "Hadirkan rasa takjub akan keagungan Al-Azhim setiap kali rukuk ('Subhana rabbiyal azhim') dan saat membaca ayat-ayat suci Al-Qur'an.", wisdoms: ["Mengagungkan perintah dan larangan Allah di atas kepentingan pribadi.", "Menjaga adab saat beribadah, masuk masjid, dan menyentuh mushaf Al-Qur'an.", "Merasakan kecilnya masalah dunia dibandingkan keagungan Allah."] },
+      { id: 34, arabic: "الْغَفُورُ", latin: "Al-Ghafur", meaning: "Yang Maha Pengampun", dalil: "\"...Sesungguhnya Allah Maha Pengampun lagi Maha Penyayang.\" (QS. Al-Baqarah: 173)", tadabbur: "Ampunan Allah sangat luas bagi hamba yang memohon ampun dengan penuh penyesalan.", storyTitle: "Kisah Taubat Pembunuh 100 Nyawa yang Diterima Allah", storyBody: "Seorang lelaki yang telah membunuh 99 nyawa—lalu genap 100—bertekad bertaubat dengan hijrah menuju negeri orang-orang saleh. Di tengah perjalanan ia wafat, dan Allah Al-Ghafur menggeser jarak bumi agar ia lebih dekat ke negeri kebaikan sehingga rahmat dan ampunan-Nya meliputi dirinya.", caseTitle: "Memaafkan Kesalahan Orang Lain dengan Lapang Dada", caseProblem: "Seseorang menyimpan dendam bertahun-tahun kepada teman atau kerabat karena kesalahan masa lalu.", caseSolution: "Jika kita mendambakan ampunan Al-Ghafur atas dosa-dosa kita, mulailah dengan memaafkan kesalahan sesama manusia dengan tulus.", wisdoms: ["Bersegera memohon ampun setiap kali tergelincir melakukan dosa.", "Mudah memaafkan kesalahan orang lain tanpa mengungkitnya kembali.", "Menjaga harapan baik kepada Allah di setiap fase kehidupan."] },
+      { id: 35, arabic: "الشَّكُورُ", latin: "Asy-Syakur", meaning: "Yang Maha Pembalas Budi", dalil: "\"...Sesungguhnya Allah Maha Pembalas Jasa lagi Maha Penyantun.\" (QS. At-Taghabun: 17)", tadabbur: "Allah menghargai setiap amal kebaikan sekecil apa pun dengan pahala yang berlipat ganda.", storyTitle: "Ampunan bagi Seseorang yang Memberi Minum Anjing Kehausan", storyBody: "Rasulullah ﷺ mengisahkan seorang hamba yang turun ke sumur dan melepas sepatunya demi mengambil air untuk memberi minum seekor anjing yang menjulurkan lidah karena kehausan. Allah Asy-Syakur menghargai kebaikan tulus tersebut dengan mengampuni dosa-dosanya.", caseTitle: "Menghargai Sekecil Apa Pun Bantuan dan Kebaikan Orang Lain", caseProblem: "Terkadang kita lupa mengucapkan terima kasih kepada petugas kebersihan, kurir, atau anggota keluarga yang membantu hal-hal kecil.", caseSolution: "Teladani Asy-Syakur dengan selalu mengapresiasi dan mendoakan ('Jazakallahu khairan') setiap bantuan sekecil apa pun dari orang di sekitar kita.", wisdoms: ["Tidak pernah meremehkan amal kebaikan sekecil apa pun seperti menyingkirkan duri di jalan.", "Membiasakan bersyukur kepada Allah melalui hati, lisan, dan amal perbuatan.", "Gemar mengapresiasi dan berterima kasih atas jasa orang lain."] },
+      { id: 36, arabic: "الْعَلِيُّ", latin: "Al-Aliyy", meaning: "Yang Maha Tinggi", dalil: "\"...Dan Allah Maha Tinggi lagi Maha Agung.\" (QS. Al-Baqarah: 255)", tadabbur: "Kedudukan, sifat, dan kekuasaan Allah Maha Tinggi di atas segala sesuatu.", storyTitle: "Perjalanan Agung Mi'raj Menuju Sidratul Muntaha", storyBody: "Allah mengangkat Nabi Muhammad ﷺ menembus tujuh lapis langit hingga Sidratul Muntaha untuk menerima perintah shalat lima waktu secara langsung. Peristiwa ini menegaskan ketinggian zat dan kedudukan Al-Aliyy di atas seluruh alam.", caseTitle: "Memiliki Cita-Cita Tinggi yang Bermanfaat bagi Umat", caseProblem: "Seorang pemuda mudah puas dengan pencapaian biasa dan enggan mengembangkan potensi dirinya.", caseSolution: "Gantungkan cita-cita setinggi langit dengan memohon pertolongan Al-Aliyy, lalu raih dengan kerja keras dan akhlak yang luhur.", wisdoms: ["Menjaga luhurnya budi pekerti dan menjauhi perbuatan yang merendahkan martabat.", "Selalu mengarahkan doa dan harapan tertinggi kepada Allah.", "Tidak menyombongkan diri di hadapan sesama makhluk."] },
+      { id: 37, arabic: "الْكَبِيرُ", latin: "Al-Kabir", meaning: "Yang Maha Besar", dalil: "\"...Sesungguhnya Allah Maha Tinggi lagi Maha Besar.\" (QS. An-Nisa': 34)", tadabbur: "Kebesaran Allah mutlak; segala sesuatu selain-Nya adalah kecil di hadapan-Nya.", storyTitle: "Keteguhan Nabi Daud a.s. Menghadapi Jalut yang Bertubuh Raksasa", storyBody: "Saat pasukan Bani Israil gentar melihat ukuran tubuh dan baju zirah Jalut yang raksasa, Nabi Daud a.s. maju dengan penuh keyakinan bahwa Allah Al-Kabir jauh lebih besar daripada Jalut, hingga dengan izin Allah ia berhasil mengalahkannya.", caseTitle: "Mengatasi Rasa Takut Menghadapi Tantangan Besar", caseProblem: "Seseorang merasa gentar saat harus menghadapi ujian penting, wawancara kerja, atau tanggung jawab besar.", caseSolution: "Ucapkan 'Allahu Akbar' dengan penuh penghayatan. Ingatkan diri bahwa sebesar apa pun tantangan yang dihadapi, Allah Al-Kabir jauh lebih besar untuk menolong kita.", wisdoms: ["Menghayati makna 'Allahu Akbar' setiap kali memulai takbiratul ihram dalam shalat.", "Tidak gentar menghadapi kesulitan hidup karena pertolongan Allah sangat besar.", "Memandang kecil urusan dunia dibandingkan kebesaran akhirat."] },
+      { id: 38, arabic: "الْحَفِيظُ", latin: "Al-Hafizh", meaning: "Yang Maha Memelihara", dalil: "\"...Sesungguhnya Tuhanku adalah Maha Pemelihara segala sesuatu.\" (QS. Hud: 57)", tadabbur: "Allah menjaga alam semesta dari kehancuran serta mencatat setiap amal perbuatan hamba.", storyTitle: "Penjagaan Allah terhadap Nabi Nuh a.s. dan Pengikutnya di Atas Bahtera", storyBody: "Di tengah gelombang banjir besar setinggi gunung yang menenggelamkan negeri, Allah Al-Hafizh memelihara bahtera Nabi Nuh a.s. beserta seluruh penumpang dan pasangan hewan di dalamnya hingga berlabuh dengan selamat di Bukit Judi.", caseTitle: "Menjaga Hafalan Al-Qur'an, Waktu, dan Kesehatan", caseProblem: "Hafalan surat atau ilmu yang sudah dipelajari perlahan hilang karena jarang diulang (muraja'ah).", caseSolution: "Mohonlah penjagaan kepada Al-Hafizh disertai ikhtiar menjaga rutinitas muraja'ah harian serta menjaga amanah kesehatan tubuh.", wisdoms: ["Membaca dzikir pagi dan petang sebagai ikhtiar memohon perlindungan Allah.", "Menjaga amanah harta, rahasia, dan kepercayaan orang lain dengan baik.", "Menyadari bahwa setiap amal tercatat rapi dan akan mendapat balasan."] },
+      { id: 39, arabic: "المُقيِت", latin: "Al-Muqit", meaning: "Yang Maha Pemberi Kecukupan", dalil: "\"...Dan adalah Allah Maha Kuasa atas segala sesuatu (Al-Muqit).\" (QS. An-Nisa': 85)", tadabbur: "Allah mencukupkan kebutuhan gizi, kekuatan, dan penopang hidup setiap makhluk.", storyTitle: "Kecukupan Makanan dari Satu Wadah Kecil di Rumah Abu Hurairah r.a.", storyBody: "Dalam sebuah peristiwa bersama Rasulullah ﷺ, semangkuk susu yang diberkahi Allah mencukupi dahaga puluhan sahabat Ahlus Shuffah hingga semuanya kenyang. Demikianlah kuasa Al-Muqit dalam mencukupkan kebutuhan hamba-Nya.", caseTitle: "Mengurangi Pemborosan Makanan (Food Waste) di Rumah", caseProblem: "Banyak makanan terbuang sia-sia karena mengambil porsi berlebihan saat acara atau berbelanja tanpa perencanaan.", caseSolution: "Hargai setiap butir makanan sebagai karunia Al-Muqit. Ambil makanan secukupnya dan bagikan kelebihan makanan layak konsumsi kepada yang membutuhkan.", wisdoms: ["Bersyukur atas setiap hidangan makanan dan minuman yang Allah cukupkan.", "Tidak berlebih-lebihan dalam makan dan menjauhi sikap mubazir.", "Peduli terhadap ketahanan pangan tetangga dan saudara yang kekurangan."] },
+      { id: 40, arabic: "الْحسِيبُ", latin: "Al-Hasib", meaning: "Yang Maha Membuat Perhitungan", dalil: "\"...Sesungguhnya Allah selalu membuat perhitungan atas tiap-tiap sesuatu.\" (QS. An-Nisa': 86)", tadabbur: "Allah cukup sebagai penolong dan penghitung yang teliti atas segala amal manusia.", storyTitle: "Muhasabah Harian Khalifah Umar bin Khattab r.a.", storyBody: "Khalifah Umar bin Khattab r.a. dikenal sering mengingatkan dirinya sendiri di penghujung hari: 'Hisablah (evaluasilah) diri kalian sebelum kalian dihisab pada hari kiamat, dan timbanglah amal kalian sebelum ditimbang.' Kesadaran akan Al-Hasib membuatnya sangat berhati-hati dalam setiap kebijakan.", caseTitle: "Melakukan Evaluasi Diri (Muhasabah) Sebelum Tidur", caseProblem: "Hari-hari berlalu begitu cepat tanpa kita sadari apakah waktu lebih banyak digunakan untuk kebaikan atau kesia-siaan.", caseSolution: "Luangkan waktu 5 menit sebelum tidur untuk mengevaluasi amal hari ini di hadapan Al-Hasib, beristighfar atas kekhilafan, dan merencanakan perbaikan esok hari.", wisdoms: ["Rutin melakukan muhasabah diri sebelum tidur setiap malam.", "Teliti dan jujur dalam mencatat transaksi keuangan maupun amanah kerja.", "Merasa cukup dengan pertolongan Allah ('Hasbunallah wa ni'mal wakil')."] },
+      { id: 41, arabic: "الْجَلِيلُ", latin: "Al-Jalil", meaning: "Yang Maha Luhur", dalil: "\"Dan tetap kekal Wajah Tuhanmu yang mempunyai kebesaran (Al-Jalal) dan kemuliaan.\" (QS. Ar-Rahman: 27)", tadabbur: "Allah memiliki keluhuran sifat yang sempurna dalam keagungan dan kemuliaan-Nya.", storyTitle: "Keluhuran Akhlak Rasulullah ﷺ di Tengah Masyarakat Makkah", storyBody: "Bahkan sebelum diangkat menjadi Nabi, keluhuran budi pekerti Muhammad ﷺ membuat masyarakat Quraisy memberinya gelar Al-Amin (Yang Terpercaya). Keluhuran sifat beliau merupakan cerminan penghayatan terhadap kesempurnaan Al-Jalil.", caseTitle: "Menjaga Etika dan Keluhuran Budi di Ruang Publik", caseProblem: "Komentar kasar dan saling merendahkan sering terjadi di ruang komentar media sosial.", caseSolution: "Tampilkan keluhuran akhlak seorang mukmin dengan berkomunikasi secara santun, berkelas, dan membawa manfaat.", wisdoms: ["Menghiasi diri dengan akhlak mulia dalam berinteraksi dengan siapa pun.", "Mengagungkan Allah dengan dzikir 'Ya Dzal Jalali wal Ikram'.", "Menjauhi perbuatan tercela yang menjatuhkan kehormatan diri."] },
+      { id: 42, arabic: "الْكَرِيمُ", latin: "Al-Karim", meaning: "Yang Maha Pemurah", dalil: "\"Hai manusia, apakah yang telah memperdayakan kamu (berbuat durhaka) terhadap Tuhanmu Yang Maha Pemurah?\" (QS. Al-Infitar: 6)", tadabbur: "Allah Maha Dermawan; Dia memberi sebelum diminta dan memaafkan meski mampu menghukum.", storyTitle: "Kedermawanan Utsman bin Affan r.a. Membeli Sumur Raumah", storyBody: "Saat kaum muslimin di Madinah kesulitan air bersih karena sumur Raumah dimonopoli dengan harga mahal, Utsman bin Affan r.a. membeli sumur tersebut dengan hartanya sendiri dan mewakafkannya gratis untuk seluruh umat Islam hingga hari ini.", caseTitle: "Menumbuhkan Kebiasaan Sedekah Rutin dan Wakaf Produktif", caseProblem: "Seseorang sering menunda bersedekah dengan alasan menunggu saldo tabungan mencapai jumlah tertentu.", caseSolution: "Teladani kemurahan Al-Karim dengan memulai sedekah dari apa yang ada saat ini, sekecil apa pun nominalnya, secara istiqamah.", wisdoms: ["Menjadi pribadi yang dermawan, ringan tangan, dan senang berbagi.", "Memaafkan kesalahan orang lain meski kita memiliki kemampuan untuk membalas.", "Tidak menyia-nyiakan kemurahan Allah dengan terus bermaksiat."] },
+      { id: 43, arabic: "الرَّقِيبُ", latin: "Ar-Raqib", meaning: "Yang Maha Mengawasi", dalil: "\"...Sesungguhnya Allah selalu menjaga dan mengawasi kamu.\" (QS. An-Nisa': 1)", tadabbur: "Tidak ada satu pun gerak-gerik atau lintasan hati yang luput dari pengawasan Allah.", storyTitle: "Kisah Tiga Pemuda yang Terperangkap di Dalam Gua", storyBody: "Salah seorang dari tiga pemuda yang terjebak batu besar di mulut gua bertawasul dengan amal ikhlasnya saat ia membatalkan perbuatan dosa di ruang tertutup semata-mata karena takut kepada pengawasan Ar-Raqib. Batu besar itu pun bergeser dan membebaskan mereka.", caseTitle: "Menjaga Integritas Saat Menggunakan Fasilitas Kantor atau Internet", caseProblem: "Saat sendirian di depan layar komputer atau ponsel, godaan mengakses konten yang tidak bermanfaat atau menyalahgunakan fasilitas kerja sering muncul.", caseSolution: "Ingatlah bahwa pengawasan Ar-Raqib lebih dekat daripada urat leher kita sendiri. Jaga pandangan dan perilaku tetap lurus dalam kesendirian.", wisdoms: ["Menghidupkan sikap muraqabah (merasa diawasi Allah) di mana pun berada.", "Menjaga amanah pekerjaan tanpa perlu diawasi terus-menerus oleh manusia.", "Membersihkan lintasan hati dari niat buruk."] },
+      { id: 44, arabic: "الْمُجِيبُ", latin: "Al-Mujib", meaning: "Yang Maha Mengabulkan", dalil: "\"...Sesungguhnya Tuhanku amat dekat (rahmat-Nya) lagi memperkenankan (doa hamba-Nya).\" (QS. Hud: 61)", tadabbur: "Allah dekat dan senantiasa menyambut doa hamba yang memohon dengan tulus kepada-Nya.", storyTitle: "Doa Nabi Yunus a.s. dari Dalam Perut Ikan Paus", storyBody: "Dalam tiga lapis kegelapan—malam, dasar laut, dan perut ikan paus—Nabi Yunus a.s. memanjatkan doa pengakuan diri 'La ilaha illa anta subhanaka inni kuntu minazh zhalimin'. Allah Al-Mujib segera mengabulkan doanya dan menyelamatkannya ke tepi pantai.", caseTitle: "Tetap Berprasangka Baik Saat Doa Belum Terwujud Sesuai Keinginan", caseProblem: "Seseorang merasa lelah berdoa karena permohonannya belum kunjung terwujud setelah berbulan-bulan.", caseSolution: "Yakinlah bahwa Al-Mujib selalu menjawab doa dalam tiga bentuk: dikabulkan langsung, disimpan sebagai pahala akhirat, atau dialihkan menjadi perlindungan dari musibah.", wisdoms: ["Memperbanyak doa di waktu-waktu mustajab seperti sepertiga malam dan saat sujud.", "Memperhatikan adab berdoa: memuji Allah, bershalawat, dan memastikan makanan halal.", "Menjadi pribadi yang responsif dan sigap membantu saudara yang meminta pertolongan."] },
+      { id: 45, arabic: "الْوَاسِعُ", latin: "Al-Wasi'", meaning: "Yang Maha Luas", dalil: "\"...Sesungguhnya Allah Maha Luas (rahmat-Nya) lagi Maha Mengetahui.\" (QS. Al-Baqarah: 247)", tadabbur: "Rahmat, ilmu, ampunan, dan kekayaan Allah meliputi segala sesuatu tanpa batas.", storyTitle: "Luasnya Ilmu dan Kerendahan Hati Imam Malik", storyBody: "Ketika ditanya 48 persoalan fikih oleh seorang penanya dari negeri jauh, Imam Malik menjawab 'La adri' (Saya tidak tahu) pada 36 pertanyaan di antaranya. Beliau sadar ilmu Al-Wasi' sangat luas sementara ilmu manusia hanyalah setetes air di samudra.", caseTitle: "Menghargai Perbedaan Pendapat Fikih yang Mu'tabar", caseProblem: "Terjadi perdebatan sengit antar jamaah hanya karena perbedaan tata cara ibadah cabang (furu'iyah) yang sama-sama memiliki dasar dalil.", caseSolution: "Luaskan wawasan dan dada kita meneladani Al-Wasi'. Hormati perbedaan pendapat para ulama dengan saling menjaga ukhuwah.", wisdoms: ["Memiliki dada yang lapang dalam menerima perbedaan pendapat yang sah.", "Terus memperluas wawasan ilmu dan pengalaman positif.", "Tidak pernah membatasi luasnya rahmat dan rezeki Allah dengan pikiran sempit."] },
+      { id: 46, arabic: "الْحَكِيمُ", latin: "Al-Hakim", meaning: "Yang Maha Bijaksana", dalil: "\"...Dan Allah Maha Perkasa lagi Maha Bijaksana.\" (QS. Al-Baqarah: 228)", tadabbur: "Setiap ketetapan dan penciptaan Allah mengandung hikmah dan tujuan yang sempurna.", storyTitle: "Kebijaksanaan Luqman Al-Hakim Mendidik Putranya", storyBody: "Allah menganugerahkan hikmah kepada Luqman sehingga nasihat-nasihatnya kepada sang putra diabadikan dalam Al-Qur'an—mulai dari larangan menyekutukan Allah, berbakti kepada orang tua, mendirikan shalat, hingga bersikap rendah hati dan melembutkan suara.", caseTitle: "Mengambil Keputusan Penting dengan Pertimbangan Matang", caseProblem: "Seseorang tergesa-gesa memutuskan keluar dari pekerjaan atau memutus silaturahmi hanya karena emosi sesaat.", caseSolution: "Teladani Al-Hakim dengan menenangkan pikiran, bermusyawarah dengan orang berilmu, dan mempertimbangkan dampak jangka panjang sebelum mengambil keputusan.", wisdoms: ["Berpikir matang dan bijaksana sebelum berbicara maupun bertindak.", "Mengambil pelajaran (hikmah) dari setiap pengalaman hidup baik suka maupun duka.", "Meyakini bahwa setiap syariat Allah membawa kemaslahatan bagi manusia."] },
+      { id: 47, arabic: "الْوَدُودُ", latin: "Al-Wadud", meaning: "Yang Maha Mengasihi", dalil: "\"Dan mohonlah ampun kepada Tuhanmu kemudian bertaubatlah kepada-Nya. Sesungguhnya Tuhanku Maha Penyayang lagi Maha Pengasih (Al-Wadud).\" (QS. Hud: 90)", tadabbur: "Allah mencintai hamba-hamba-Nya yang beriman dan menanamkan rasa cinta di hati mereka.", storyTitle: "Cinta Tulus Rasulullah ﷺ kepada Keluarga dan Para Sahabat", storyBody: "Rasulullah ﷺ tidak pernah sungkan mengungkapkan rasa cinta dan kasih sayangnya kepada keluarga serta para sahabatnya, seperti menggenggam tangan Mu'adz bin Jabal r.a. sambil berkata: 'Demi Allah, sungguh aku mencintaimu.' Inilah cerminan kasih sayang Al-Wadud.", caseTitle: "Membangun Kehangatan Komunikasi dalam Rumah Tangga", caseProblem: "Kesibukan bekerja membuat komunikasi antara suami, istri, dan anak menjadi kaku dan jarang saling mengapresiasi.", caseSolution: "Hidupkan sifat Al-Wadud di rumah dengan saling menyapa hangat, mengungkapkan rasa sayang, dan saling membantu pekerjaan rumah tangga.", wisdoms: ["Mencintai Allah dan Rasul-Nya di atas segalanya melalui ketaatan.", "Menebarkan cinta kasih yang tulus kepada keluarga, kerabat, dan sesama muslim.", "Menghindari kebencian dan permusuhan yang merusak ketenangan hati."] },
+      { id: 48, arabic: "الْمَجِيدُ", latin: "Al-Majid", meaning: "Yang Maha Mulia", dalil: "\"Pemilik 'Arsy yang Maha Mulia (Al-Majid).\" (QS. Al-Buruj: 15)", tadabbur: "Allah memiliki kemuliaan yang tinggi dan kebaikan yang melimpah kepada seluruh makhluk.", storyTitle: "Kemuliaan Al-Qur'an sebagai Kitab Suci yang Dimuliakan", storyBody: "Allah menyifati Al-Qur'an sebagai 'Qur'anun Majid' karena kemuliaan petunjuknya yang mengangkat derajat setiap hamba dan bangsa yang berpegang teguh kepadanya.", caseTitle: "Menjaga Kehormatan Diri dengan Karya dan Akhlak Mulia", caseProblem: "Seseorang ingin dihormati di lingkungannya namun memilih cara pamer dan mencari sensasi.", caseSolution: "Raih kemuliaan sejati di sisi Al-Majid melalui ketulusan beramal, integritas tinggi, dan kontribusi nyata bagi masyarakat.", wisdoms: ["Memuliakan Al-Qur'an dengan membacanya, memahami maknanya, dan mengamalkannya.", "Menjaga kehormatan diri dan keluarga dari perbuatan tercela.", "Memperbanyak shalawat Ibrahimiyah yang menyebut 'Innaka Hamidun Majid'."] },
+      { id: 49, arabic: "الْبَاعِثُ", latin: "Al-Ba'its", meaning: "Yang Maha Membangkitkan", dalil: "\"Dan sesungguhnya hari kiamat itu pastilah datang... dan bahwasanya Allah membangkitkan semua orang di dalam kubur.\" (QS. Al-Hajj: 7)", tadabbur: "Allah membangkitkan manusia dari kubur pada hari kiamat serta membangkitkan semangat jiwa.", storyTitle: "Kebangkitan Semangat Sahabat Setelah Wafatnya Rasulullah ﷺ", storyBody: "Saat kabar wafatnya Rasulullah ﷺ mengguncang jiwa para sahabat, Abu Bakar Ash-Shiddiq r.a. bangkit membacakan firman Allah yang membangkitkan kembali kesadaran mereka bahwa Allah Maha Hidup dan risalah Islam harus terus diperjuangkan.", caseTitle: "Membangkitkan Semangat Belajar dan Ibadah yang Menurun", caseProblem: "Seseorang mengalami fase futur (penurunan semangat ibadah dan produktivitas) akibat rutinitas yang monoton.", caseSolution: "Memohonlah kepada Al-Ba'its agar membangkitkan kembali semangat iman di hati, lalu mulailah dari langkah kecil yang konsisten.", wisdoms: ["Mempersiapkan bekal amal saleh untuk menghadapi hari kebangkitan di akhirat.", "Menjadi pribadi yang memotivasi dan membangkitkan semangat orang lain.", "Tidak menyerah pada keadaan karena Allah mampu membangkitkan harapan baru."] },
+      { id: 50, arabic: "الشَّهِيدُ", latin: "Asy-Syahid", meaning: "Yang Maha Menyaksikan", dalil: "\"...Sesungguhnya Allah Maha Menyaksikan segala sesuatu.\" (QS. Al-Buruj: 9)", tadabbur: "Allah hadir dan menjadi saksi atas segala peristiwa yang terjadi di langit dan di bumi.", storyTitle: "Kesaksian Jujur Ka'ab bin Malik r.a. Saat Perang Tabuk", storyBody: "Ketika tertinggal dari pasukan Perang Tabuk tanpa uzur, Ka'ab bin Malik r.a. menolak membuat-buat alasan palsu di hadapan Rasulullah ﷺ karena ia sadar Asy-Syahid menyaksikan kebenaran hatinya. Kejujurannya itu akhirnya dibalas dengan turunnya ayat pengampunan dari Allah.", caseTitle: "Menjadi Saksi yang Jujur dan Tidak Memutarbalikkan Fakta", caseProblem: "Seseorang diminta memberikan kesaksian atas suatu peristiwa di tempat kerja atau lingkungan, namun ditekan untuk berbohong.", caseSolution: "Ingatlah bahwa Asy-Syahid menyaksikan semuanya. Sampaikan kesaksian secara jujur dan apa adanya demi tegaknya kebenaran.", wisdoms: ["Selalu berkata jujur meski terasa pahit karena Allah Maha Menyaksikan.", "Menjaga amanah kesaksian dan tidak pernah memberikan kesaksian palsu.", "Tenang ketika difitnah karena Allah menjadi saksi atas kebenaran kita."] },
+      { id: 51, arabic: "الْحَقُّ", latin: "Al-Haqq", meaning: "Yang Maha Benar", dalil: "\"Maka demikianlah Allah, Tuhan kamu yang sebenarnya...\" (QS. Yunus: 32)", tadabbur: "Keberadaan, firman, dan janji Allah adalah kebenaran mutlak yang tidak pernah berubah.", storyTitle: "Pencarian Kebenaran Sejati oleh Ibrahim bin Adham", storyBody: "Ibrahim bin Adham meninggalkan kemewahan istana Balkh setelah menyadari bahwa kenikmatan dunia bersifat sementara, sedangkan kebenaran hakiki hanyalah dengan mengenal dan menaati Al-Haqq.", caseTitle: "Memeriksa Kebenaran Berita (Tabayyun) di Media Sosial", caseProblem: "Informasi hoaks dan judul sensasional mudah memicu kepanikan dan fitnah di grup pesan instan.", caseSolution: "Cintai kebenaran sebagaimana sifat Al-Haqq. Pastikan sumber informasi valid sebelum membagikannya kepada orang lain.", wisdoms: ["Berpegang teguh pada kebenaran Al-Qur'an dan Sunnah.", "Menjauhi kebohongan, manipulasi, dan penyebaran berita palsu.", "Berani menyampaikan kebenaran dengan cara yang santun dan bijaksana."] },
+      { id: 52, arabic: "الْوَكِيلُ", latin: "Al-Wakil", meaning: "Yang Maha Memelihara / Mewakili", dalil: "\"...Cukuplah Allah menjadi Penolong kami dan Allah adalah sebaik-baik Pelindung (Al-Wakil).\" (QS. Ali 'Imran: 173)", tadabbur: "Allah adalah sebaik-baik tempat berserah diri (tawakal) dalam mengurus segala urusan.", storyTitle: "Tawakal Nabi Ibrahim a.s. Saat Dilemparkan ke Dalam Kobaran Api", storyBody: "Ketika hendak dilemparkan ke dalam api besar oleh Raja Namrud, Nabi Ibrahim a.s. mengucapkan 'Hasbunallah wa ni'mal wakil' (Cukuplah Allah menjadi penolong kami dan Allah sebaik-baik pelindung). Allah Al-Wakil pun memerintahkan api menjadi dingin dan menyelamatkan beliau.", caseTitle: "Mengelola Kecemasan Masa Depan dengan Ikhtiar dan Tawakal", caseProblem: "Seseorang terus-menerus cemas memikirkan hasil ujian atau nasib usahanya hingga sulit tidur.", caseSolution: "Lakukan ikhtiar terbaik sesuai kemampuan, lalu serahkan sepenuhnya hasil akhir kepada Al-Wakil dengan dzikir 'Hasbunallah wa ni'mal wakil'.", wisdoms: ["Menggabungkan ikhtiar maksimal dengan tawakal penuh kepada Allah.", "Menjadi wakil atau pemegang amanah yang terpercaya saat diberi tugas.", "Melepaskan kekhawatiran berlebihan setelah berusaha dengan sungguh-sungguh."] },
+      { id: 53, arabic: "الْقَوِيُّ", latin: "Al-Qawiyy", meaning: "Yang Maha Kuat", dalil: "\"...Sesungguhnya Allah Maha Kuat lagi Maha Perkasa.\" (QS. Al-Hajj: 40)", tadabbur: "Kekuatan Allah sempurna, tidak pernah melemah, lelah, ataupun membutuhkan bantuan.", storyTitle: "Kekuatan Iman dan Fisik Khalid bin Walid r.a. Membela Islam", storyBody: "Khalid bin Walid r.a. dikenal sebagai panglima tangguh yang tidak pernah terkalahkan. Namun di akhir hayatnya beliau menegaskan bahwa segala kemenangan bukan karena kekuatan pedangnya, melainkan pertolongan dari Allah Al-Qawiyy.", caseTitle: "Menjaga Kekuatan Fisik dan Mental untuk Beribadah", caseProblem: "Gaya hidup kurang gerak membuat tubuh mudah lelah saat menjalankan ibadah dan pekerjaan sehari-hari.", caseSolution: "Pelihara kekuatan fisik melalui olahraga dan nutrisi halal, sambil memohon kekuatan iman kepada Al-Qawiyy dengan 'La haula wa la quwwata illa billah'.", wisdoms: ["Menyadari bahwa tidak ada daya dan kekuatan melainkan dengan pertolongan Allah.", "Menjaga kebugaran jasmani karena mukmin yang kuat lebih dicintai Allah.", "Menggunakan kekuatan untuk melindungi yang lemah, bukan menindas."] },
+      { id: 54, arabic: "الْمَتِينُ", latin: "Al-Matin", meaning: "Yang Maha Kokoh", dalil: "\"Sesungguhnya Allah Dialah Maha Pemberi rezeki Yang Mempunyai Kekuatan lagi Sangat Kokoh (Al-Matin).\" (QS. Adz-Dzariyat: 58)", tadabbur: "Kekuasaan dan keteguhan Allah sangat kokoh, tidak tergoyahkan oleh apa pun.", storyTitle: "Keteguhan Pendirian Imam Ahmad bin Hanbal di Masa Ujian", storyBody: "Di tengah tekanan penguasa dan siksaan penjara agar mengubah keyakinan akidahnya, Imam Ahmad bin Hanbal tetap kokoh mempertahankan kebenaran hingga Allah memuliakan dan membebaskannya.", caseTitle: "Istiqamah Menjaga Ibadah Wajib dan Rutinitas Baik", caseProblem: "Semangat beribadah sering naik turun tergantung suasana hati atau kesibukan pekerjaan.", caseSolution: "Bangun fondasi ibadah yang kokoh meneladani Al-Matin. Pertahankan amalan wajib dan dzikir harian meski dalam kondisi sibuk.", wisdoms: ["Kokoh dan istiqamah dalam memegang prinsip keimanan.", "Tidak mudah goyah oleh godaan tren negatif di lingkungan sekitar.", "Membangun komitmen kerja dan keluarga yang tangguh."] },
+      { id: 55, arabic: "الْوَلِيُّ", latin: "Al-Waliyy", meaning: "Yang Maha Melindungi", dalil: "\"Allah Pelindung (Al-Waliyy) orang-orang yang beriman...\" (QS. Al-Baqarah: 257)", tadabbur: "Allah adalah pelindung dan penolong setia bagi orang-orang yang beriman.", storyTitle: "Perlindungan Allah bagi Ashabul Kahfi di Dalam Gua", storyBody: "Para pemuda beriman yang melarikan diri demi menyelamatkan akidahnya dari raja zalim ditidurkan dan dilindungi oleh Al-Waliyy di dalam gua selama ratusan tahun hingga zaman berganti menjadi penuh kedamaian.", caseTitle: "Memilih Lingkungan Pertemanan yang Saling Melindungi dalam Kebaikan", caseProblem: "Pergaulan yang kurang sehat sering menyeret seseorang menjauh dari nilai-nilai ibadah.", caseSolution: "Jadikan Allah sebagai pelindung utama dengan bertakwa, serta bangun persahabatan dengan orang-orang saleh yang saling mengingatkan dalam kebaikan.", wisdoms: ["Menjadikan Allah sebagai wali dan pelindung utama dalam setiap langkah.", "Menjadi pelindung dan penolong bagi keluarga serta saudara yang membutuhkan.", "Menjaga pergaulan dengan komunitas yang mendekatkan diri kepada Allah."] },
+      { id: 56, arabic: "الْحَمِيدُ", latin: "Al-Hamid", meaning: "Yang Maha Terpuji", dalil: "\"...Dan ketahuilah bahwa Allah Maha Kaya lagi Maha Terpuji.\" (QS. Al-Baqarah: 267)", tadabbur: "Allah berhak atas segala pujian dalam keadaan lapang maupun sempit karena kesempurnaan-Nya.", storyTitle: "Ucapan Alhamdulillah Rasulullah ﷺ dalam Segala Keadaan", storyBody: "Ketika mendapatkan kabar gembira, Rasulullah ﷺ mengucapkan 'Alhamdulillahilladzi bini'matihi tatimmus shalihat', dan ketika menghadapi ujian yang kurang menyenangkan beliau tetap memuji Allah dengan 'Alhamdulillahi 'ala kulli hal'.", caseTitle: "Membiasakan Sikap Syukur di Tengah Keluhan Sehari-Hari", caseProblem: "Suasana hati mudah murung akibat mengeluhkan kemacetan, cuaca, atau beban pekerjaan.", caseSolution: "Ubah keluhan menjadi pujian kepada Al-Hamid. Temukan sisi kebaikan yang masih Allah berikan hari ini dan ucapkan Alhamdulillah.", wisdoms: ["Memperbanyak bacaan tahmid ('Alhamdulillah') dalam setiap keadaan.", "Tidak haus akan pujian manusia karena segala pujian hakiki milik Allah.", "Berakhlak terpuji dalam keluarga dan masyarakat."] },
+      { id: 57, arabic: "الْمُحْصِي", latin: "Al-Muhshi", meaning: "Yang Maha Menghitung", dalil: "\"Sesungguhnya Allah telah menentukan jumlah mereka dan menghitung mereka dengan hitungan yang teliti.\" (QS. Maryam: 94)", tadabbur: "Allah mengetahui jumlah dan rincian segala sesuatu di semesta secara akurat.", storyTitle: "Ketelitian Pencatatan Amal dalam Kitab Catatan Hamba", storyBody: "Al-Qur'an menggambarkan ketakjuban manusia pada hari kiamat saat melihat catatan amal mereka yang tidak meninggalkan perkara kecil maupun besar melainkan semuanya tercatat rapi di sisi Al-Muhshi.", caseTitle: "Mengelola Waktu dan Anggaran dengan Teliti dan Bertanggung Jawab", caseProblem: "Pengeluaran bulanan sering habis tanpa jejak dan banyak target harian terlewat.", caseSolution: "Teladani ketelitian Al-Muhshi dengan mencatat pemasukan, pengeluaran, serta evaluasi target ibadah harian secara teratur.", wisdoms: ["Tidak meremehkan dosa kecil maupun amal kebaikan kecil karena semuanya dihitung Allah.", "Menghargai setiap detik waktu sebagai modal kehidupan.", "Bekerja dengan teliti, rapi, dan akuntabel."] },
+      { id: 58, arabic: "الْمُبْدِئُ", latin: "Al-Mubdi'", meaning: "Yang Maha Memulai", dalil: "\"Sesungguhnya Dialah Yang menciptakan (makhluk) dari permulaan dan menghidupkannya (kembali).\" (QS. Al-Buruj: 13)", tadabbur: "Allah memulai penciptaan seluruh makhluk untuk pertama kalinya tanpa bahan baku sebelumnya.", storyTitle: "Penciptaan Alam Semesta dari Ketiadaan", storyBody: "Sebelum langit dan bumi terbentang, tidak ada materi maupun contoh sebelumnya. Dengan kalimat 'Kun fayakun', Al-Mubdi' memulai penciptaan alam semesta dengan keteraturan hukum alam yang menakjubkan.", caseTitle: "Mengatasi Rasa Malas Memulai Kebiasaan Baik (Prokrastinasi)", caseProblem: "Seseorang sering menunda memulai kebiasaan membaca Al-Qur'an, menulis, atau berolahraga karena menunggu waktu yang sempurna.", caseSolution: "Awali dengan menyebut nama Al-Mubdi' (Bismillah) dan ambil langkah pertama hari ini juga meski dimulai dari 5-10 menit.", wisdoms: ["Berani menjadi pelopor dalam memulai kebaikan di lingkungan sekitar.", "Tidak menunda-nunda taubat dan amal saleh.", "Mengawali setiap rencana baik dengan doa dan niat tulus."] },
+      { id: 59, arabic: "الْمُعِيدُ", latin: "Al-Mu'id", meaning: "Yang Maha Mengembalikan", dalil: "\"...Sebagaimana Kami telah memulai penciptaan pertama begitulah Kami akan mengulanginya.\" (QS. Al-Anbiya': 104)", tadabbur: "Allah berkuasa menghidupkan dan mengembalikan kembali makhluk setelah kematian.", storyTitle: "Tanda Kekuasaan Al-Mu'id pada Tanah Tandus yang Kembali Hijau", storyBody: "Al-Qur'an mengajak manusia memperhatikan tanah yang kering kerontang dan mati; ketika Al-Mu'id menurunkan air hujan, tanah itu kembali bergerak subur dan menumbuhkan aneka tanaman hijau. Demikian pula Allah akan membangkitkan manusia kembali.", caseTitle: "Mengembalikan Amanah dan Hak Orang Lain dengan Sempurna", caseProblem: "Barang pinjaman dari teman atau fasilitas umum sering kali dikembalikan dalam kondisi kurang terawat atau terlambat.", caseSolution: "Teladani Al-Mu'id dengan menjaga barang pinjaman sebaik mungkin dan mengembalikannya tepat waktu dalam kondisi baik.", wisdoms: ["Menyadari bahwa seluruh jiwa dan harta akan kembali kepada Allah.", "Menjaga dan mengembalikan barang pinjaman dengan penuh tanggung jawab.", "Optimis bahwa Allah mampu mengembalikan kebahagiaan setelah masa sulit."] },
+      { id: 60, arabic: "الْمُحْيِي", latin: "Al-Muhyi", meaning: "Yang Maha Menghidupkan", dalil: "\"...Sesungguhnya Allah benar-benar Maha Kuasa menghidupkan orang-orang mati.\" (QS. Al-Hajj: 6)", tadabbur: "Allah memberikan kehidupan pada jasad dan menghidupkan hati yang mati dengan cahaya iman.", storyTitle: "Menghidupkan Kembali Hati Masyarakat Madinah dengan Al-Qur'an", storyBody: "Sebelum kedatangan Islam, suku Aus dan Khazraj di Madinah terpecah oleh perang saudara bertahun-tahun. Melalui dakwah Al-Qur'an, Allah Al-Muhyi menghidupkan hati mereka dengan cahaya iman dan persaudaraan yang kokoh.", caseTitle: "Menghidupkan Suasana Rumah dengan Bacaan Al-Qur'an", caseProblem: "Suasana rumah terasa gersang dan penghuninya sibuk dengan gawai masing-masing.", caseSolution: "Hidupkan hati dan rumah dengan tilawah Al-Qur'an bersama keluarga setiap hari, karena rumah yang dibacakan Al-Qur'an diliputi cahaya Al-Muhyi.", wisdoms: ["Menghidupkan hati yang lalai melalui dzikir, tilawah, dan majelis ilmu.", "Menghargai kehidupan dengan mengisinya untuk amal yang bermanfaat.", "Menjaga kelestarian makhluk hidup di sekitar kita."] },
+      { id: 61, arabic: "اَلْمُمِيتُ", latin: "Al-Mumit", meaning: "Yang Maha Mematikan", dalil: "\"Dialah Yang menghidupkan dan mematikan...\" (QS. Ghafir: 68)", tadabbur: "Setiap yang bernyawa akan merasakan kematian sesuai waktu yang telah ditetapkan Allah.", storyTitle: "Kesiapan Bilal bin Rabah r.a. Menyambut Pertemuan dengan Allah", storyBody: "Saat menjelang wafat dan istrinya bersedih mengatakan 'Alangkah sedihnya', Bilal bin Rabah r.a. justru tersenyum penuh harap dan berkata: 'Alangkah bahagianya! Esok aku akan berjumpa dengan para kekasihku, Muhammad dan para sahabatnya.'", caseTitle: "Mengingat Kematian sebagai Pengingat untuk Memperbaiki Amal", caseProblem: "Kesibukan mengejar target duniawi sering membuat seseorang melalaikan waktu shalat dan hak keluarga.", caseSolution: "Mengingat Al-Mumit bukan untuk membuat pesimis, melainkan agar kita bijak memprioritaskan amal terbaik dan segera meminta maaf atas kesalahan kepada sesama.", wisdoms: ["Mempersiapkan bekal amal saleh terbaik sebelum ajal menjemput.", "Mematikan hawa nafsu buruk dari dalam hati.", "Menjenguk orang sakit dan bertakziah untuk melembutkan hati."] },
+      { id: 62, arabic: "الْحَيُّ", latin: "Al-Hayy", meaning: "Yang Maha Hidup", dalil: "\"Allah, tidak ada Tuhan selain Dia. Yang Hidup kekal lagi terus menerus mengurus (makhluk-Nya).\" (QS. Al-Baqarah: 255)", tadabbur: "Allah hidup kekal abadi, tidak berawal dan tidak berakhir, menjadi sumber segala kehidupan.", storyTitle: "Keutamaan Ayat Kursi yang Diawali dengan Al-Hayyul Qayyum", storyBody: "Rasulullah ﷺ menjelaskan bahwa ayat paling agung dalam Al-Qur'an adalah Ayat Kursi, yang diawali dengan penegasan bahwa Allah adalah Al-Hayy (Yang Maha Hidup kekal) dan Al-Qayyum. Membacanya sebelum tidur menghadirkan penjagaan Allah hingga pagi.", caseTitle: "Menjadikan Hidup Lebih Bermakna dan Produktif", caseProblem: "Seseorang merasa hidupnya berjalan tanpa arah yang jelas dan mudah bosan.", caseSolution: "Sandarkan tujuan hidup kepada Al-Hayy Yang Kekal. Jadikan setiap aktivitas harian bernilai ibadah agar hidup terasa penuh energi dan makna.", wisdoms: ["Membiasakan membaca Ayat Kursi setelah shalat fardhu dan sebelum tidur.", "Menghidupkan semangat menebar manfaat selama masih diberi napas kehidupan.", "Hanya bertawakal kepada Dzat Yang Maha Hidup dan tidak pernah mati."] },
+      { id: 63, arabic: "الْقَيُّومُ", latin: "Al-Qayyum", meaning: "Yang Maha Mandiri", dalil: "\"...Yang Hidup kekal lagi terus menerus mengurus (makhluk-Nya)...\" (QS. Al-Baqarah: 255)", tadabbur: "Allah berdiri sendiri dan terus-menerus mengurus serta menopang keberadaan seluruh makhluk.", storyTitle: "Doa Rasulullah ﷺ Memohon Pertolongan dengan Nama Al-Hayy Al-Qayyum", storyBody: "Setiap kali menghadapi urusan penting atau kesulitan, Rasulullah ﷺ senantiasa berdoa: 'Ya Hayyu Ya Qayyum birahmatika astaghits, ashlih li sya'ni kullahu...' (Wahai Yang Maha Hidup dan Maha Mandiri, dengan rahmat-Mu aku memohon pertolongan, perbaikilah seluruh urusanku).", caseTitle: "Melatih Kemandirian dan Tidak Bergantung secara Berlebihan pada Orang Lain", caseProblem: "Seseorang mudah panik atau menyalahkan keadaan ketika tidak ada orang lain yang membantunya menyelesaikan tugas.", caseSolution: "Teladani sifat Al-Qayyum dengan melatih kemandirian, inisiatif, dan tanggung jawab pribadi sambil terus memohon pertolongan Allah.", wisdoms: ["Berusaha mandiri dalam mengurus keperluan pribadi dan tanggung jawab kerja.", "Memperbanyak doa 'Ya Hayyu Ya Qayyum birahmatika astaghits' saat kesulitan.", "Menyadari bahwa seluruh alam semesta bergantung sepenuhnya pada pemeliharaan Allah."] },
+      { id: 64, arabic: "الْوَاجِدُ", latin: "Al-Wajid", meaning: "Yang Maha Penemu / Kaya", dalil: "\"Dan Dia mendapatimu sebagai seorang yang kekurangan, lalu Dia memberikan kecukupan.\" (QS. Adh-Dhuha: 8)", tadabbur: "Allah tidak pernah kekurangan sesuatu apa pun; segala yang dikehendaki-Nya selalu ada.", storyTitle: "Kecukupan Hati Abu Dzar Al-Ghifari r.a.", storyBody: "Abu Dzar Al-Ghifari r.a. hidup dalam kesederhanaan, namun hatinya selalu merasa kaya karena ia meyakini kekayaan sejati terletak pada kekayaan jiwa yang bersandar pada Al-Wajid.", caseTitle: "Menumbuhkan Sifat Qana'ah (Merasa Cukup) di Tengah Budaya Konsumtif", caseProblem: "Godaan belanja impulsif dan promo daring sering membuat seseorang merasa selalu kekurangan meski penghasilannya cukup.", caseSolution: "Syukuri apa yang sudah dimiliki saat ini. Kekayaan sejati bersumber dari hati yang merasa cukup atas pemberian Al-Wajid.", wisdoms: ["Merasa cukup (qana'ah) dan bersyukur atas nikmat yang sudah ada di tangan.", "Tidak iri melihat rezeki orang lain karena Allah Maha Kaya untuk memberi semua hamba.", "Menjaga kekayaan hati dengan ilmu dan ketakwaan."] },
+      { id: 65, arabic: "الْمَاجِدُ", latin: "Al-Majid", meaning: "Yang Maha Mulia", dalil: "\"Sesungguhnya Allah Maha Terpuji lagi Maha Mulia.\" (QS. Hud: 73)", tadabbur: "Kemuliaan dan keluhuran budi Allah tiada tara dalam setiap perbuatan-Nya.", storyTitle: "Keluhuran Sikap Nabi Yusuf a.s. Memaafkan Saudara-Saudaranya", storyBody: "Ketika saudara-saudara Nabi Yusuf a.s. datang ke Mesir dalam keadaan membutuhkan dan akhirnya menyadari siapa dirinya, Yusuf tidak membalas dendam melainkan berkata mulia: 'Pada hari ini tidak ada cercaan terhadap kamu, mudah-mudahan Allah mengampuni kamu.'", caseTitle: "Membalas Perlakuan Kurang Baik dengan Sikap Elegan dan Mulia", caseProblem: "Seseorang disindir atau diperlakukan kurang ramah oleh tetangga atau rekan kerja.", caseSolution: "Tunjukkan keluhuran budi meneladani Al-Majid dengan tetap menyapa ramah dan mendoakan kebaikan baginya tanpa membalas keburukan.", wisdoms: ["Menjaga kemuliaan akhlak di atas ego pribadi.", "Berlapang dada memaafkan kesalahan orang lain dengan penuh kebesaran jiwa.", "Senantiasa memuliakan nama Allah dalam dzikir dan perbuatan."] },
+      { id: 66, arabic: "الْواحِدُ", latin: "Al-Wahid", meaning: "Yang Maha Tunggal", dalil: "\"...Padahal tidak ada Tuhan selain Tuhan Yang Maha Esa (Al-Wahid).\" (QS. Al-Ma'idah: 73)", tadabbur: "Allah Maha Esa dalam zat, sifat, dan perbuatan-Nya; tidak ada sekutu bagi-Nya.", storyTitle: "Keteguhan Tauhid Ashabul Ukhdud di Hadapan Raja Zalim", storyBody: "Penduduk beriman di kisah Ashabul Ukhdud memilih mempertahankan keimanan kepada Allah Al-Wahid meski diancam parit api, sehingga Allah memuliakan kisah keteguhan tauhid mereka dalam Al-Qur'an.", caseTitle: "Memurnikan Tujuan Hidup Hanya untuk Ridha Allah", caseProblem: "Terlalu banyaknya keinginan duniawi membuat fokus hidup terpecah dan hati mudah lelah.", caseSolution: "Satukan seluruh tujuan hidup menuju satu orientasi tertinggi: meraih ridha Al-Wahid. Niatkan setiap pekerjaan sebagai ibadah.", wisdoms: ["Memurnikan tauhid dan menjauhi segala bentuk kemusyrikan.", "Fokus pada tujuan utama hidup tanpa terpecah oleh ambisi duniawi.", "Menjaga persatuan umat di bawah ikatan kalimat tauhid."] },
+      { id: 67, arabic: "اَلاَحَدُ", latin: "Al-Ahad", meaning: "Yang Maha Esa", dalil: "\"Katakanlah: 'Dialah Allah, Yang Maha Esa (Al-Ahad).'\" (QS. Al-Ikhlas: 1)", tadabbur: "Keesaan Allah mutlak dan unik, tidak terbagi dan tidak ada sesuatu pun yang menyerupai-Nya.", storyTitle: "Keutamaan Surah Al-Ikhlas yang Sebanding Sepertiga Al-Qur'an", storyBody: "Seorang sahabat yang menjadi imam shalat selalu membaca Surah Al-Ikhlas di setiap rakaat karena kecintaannya pada sifat keesaan Al-Ahad. Rasulullah ﷺ pun menyampaikan kabar gembira bahwa kecintaannya pada surah tersebut mengantarkannya ke surga.", caseTitle: "Menjaga Keikhlasan Hati dari Riya dan Sum'ah", caseProblem: "Muncul keinginan untuk menceritakan amal sedekah atau ibadah agar dianggap saleh oleh lingkungan.", caseSolution: "Hayati makna Al-Ahad dalam Surah Al-Ikhlas: hanya Allah satu-satunya tujuan kita beramal, bukan penilaian manusia.", wisdoms: ["Membaca dan menghayati Surah Al-Ikhlas dalam ibadah harian.", "Menjaga kemurnian niat hanya mengharap wajah Allah semata.", "Meyakini keunikan kekuasaan Allah yang tiada tandingannya."] },
+      { id: 68, arabic: "الصَّمَدُ", latin: "Ash-Shamad", meaning: "Yang Maha Dibutuhkan", dalil: "\"Allah adalah Tuhan yang bergantung kepada-Nya segala sesuatu (Ash-Shamad).\" (QS. Al-Ikhlas: 2)", tadabbur: "Allah adalah tempat bergantung dan memohon segala hajat bagi seluruh makhluk.", storyTitle: "Ketergantungan Penuh Nabi Zakariya a.s. dan Siti Maryam kepada Allah", storyBody: "Baik Nabi Zakariya a.s. maupun Siti Maryam menjadikan Allah Ash-Shamad sebagai satu-satunya tempat menggantungkan seluruh harapan mereka, sehingga Allah mencukupkan segala kebutuhan mereka dengan cara yang menakjubkan.", caseTitle: "Mengadukan Masalah kepada Allah Terlebih Dahulu Sebelum ke Manusia", caseProblem: "Saat menghadapi masalah, reaksi pertama kita sering kali langsung mengeluh di media sosial atau panik mencari bantuan sana-sini.", caseSolution: "Bentangkan sajadah dan adukan terlebih dahulu seluruh hajat kepada Ash-Shamad, baru kemudian menempuh ikhtiar melalui sebab-sebab manusiawi.", wisdoms: ["Menjadikan Allah sebagai tempat bergantung utama dalam setiap hajat.", "Menjadi pribadi yang bermanfaat dan ringan tangan membantu kebutuhan orang lain.", "Tidak menggantungkan kebahagiaan hati secara mutlak kepada sesama manusia."] },
+      { id: 69, arabic: "الْقَادِرُ", latin: "Al-Qadir", meaning: "Yang Maha Menentukan / Kuasa", dalil: "\"...Sesungguhnya Allah berkuasa atas segala sesuatu.\" (QS. Al-Baqarah: 20)", tadabbur: "Allah berkuasa penuh melakukan segala sesuatu sesuai dengan kehendak dan ukuran-Nya.", storyTitle: "Kelahiran Nabi Isa a.s. Tanpa Ayah sebagai Bukti Kuasa Al-Qadir", storyBody: "Allah Al-Qadir menciptakan Nabi Adam tanpa ayah dan ibu, menciptakan Hawa dari tulang rusuk Adam, dan menciptakan Nabi Isa a.s. dari rahim suci Siti Maryam tanpa ayah untuk menunjukkan bahwa kuasa-Nya tidak terbatas oleh hukum sebab-akibat biasa.", caseTitle: "Menghilangkan Kata 'Mustahil' dalam Berdoa untuk Kebaikan", caseProblem: "Seseorang ragu memohon kesembuhan dari penyakit kronis atau perubahan nasib karena merasa peluangnya sangat kecil.", caseSolution: "Berdoalah dengan keyakinan penuh kepada Al-Qadir, karena apa yang mustahil bagi manusia sangat mudah bagi kekuasaan Allah.", wisdoms: ["Tidak pernah meragukan kekuasaan Allah dalam mengubah keadaan.", "Menggunakan kemampuan dan keahlian diri untuk hal-hal yang positif.", "Rida terhadap ketetapan dan ukuran rezeki yang Allah tentukan."] },
+      { id: 70, arabic: "الْمُقْتَدِرُ", latin: "Al-Muqtadir", meaning: "Yang Maha Berkuasa", dalil: "\"...di tempat yang disenangi di sisi Tuhan Yang Maha Berkuasa (Al-Muqtadir).\" (QS. Al-Qamar: 55)", tadabbur: "Kekuasaan Allah sangat sempurna dan efektif dalam mewujudkan setiap ketetapan-Nya.", storyTitle: "Terbelahnya Laut Merah bagi Nabi Musa a.s. dan Bani Israil", storyBody: "Ketika Bani Israil terjepit di antara pasukan Fir'aun di belakang dan Laut Merah di depan, Al-Muqtadir memerintahkan Musa memukulkan tongkatnya hingga lautan terbelah menjadi jalan kering yang menyelamatkan kaum beriman.", caseTitle: "Tetap Tenang Saat Menghadapi Jalan Buntu dalam Tugas atau Hidup", caseProblem: "Seseorang merasa terjepit oleh tenggat waktu atau masalah pelik yang tampak tidak memiliki jalan keluar.", caseSolution: "Tenangkan pikiran, berdoa kepada Al-Muqtadir memohon jalan keluar terbaik, dan kerjakan langkah yang paling memungkinkan terlebih dahulu.", wisdoms: ["Bersandar pada kekuasaan sempurna Allah saat menghadapi rintangan berat.", "Tidak menyalahgunakan kekuasaan atau otoritas yang diamanahkan.", "Bersyukur atas setiap kemudahan yang Allah wujudkan dalam hidup."] },
+      { id: 71, arabic: "الْمُقَدِّمُ", latin: "Al-Muqaddim", meaning: "Yang Maha Mendahulukan", dalil: "\"...Dan Dia Maha Kuasa atas segala sesuatu.\" (QS. Al-Ma'idah: 120)", tadabbur: "Allah mendahulukan apa yang dikehendaki-Nya sesuai dengan kebijaksanaan-Nya.", storyTitle: "Didahulukannya Derajat Para Sahabat Muhajirin dan Anshar", storyBody: "Allah Al-Muqaddim mendahulukan kemuliaan generasi awal Islam yang berkorban jiwa dan harta di masa-masa sulit dakwah, sehingga nama mereka diabadikan dengan penuh keridhaan dalam Al-Qur'an.", caseTitle: "Mendahulukan Kewajiban kepada Allah di Atas Kesibukan Dunia", caseProblem: "Pekerjaan dan rapat sering membuat waktu shalat ditunda hingga hampir habis waktunya.", caseSolution: "Teladani Al-Muqaddim dengan mendahulukan panggilan Allah (shalat tepat waktu), maka Allah akan memberkahi dan memudahkan urusan dunia kita.", wisdoms: ["Mendahulukan hak Allah dan orang tua di atas kepentingan pribadi.", "Bersegera dalam melakukan kebaikan dan tidak menunda taubat.", "Mengutamakan orang lain dalam kebaikan (itsar) saat bermasyarakat."] },
+      { id: 72, arabic: "الْمُؤَخِّرُ", latin: "Al-Mu'akhkhir", meaning: "Yang Maha Mengakhirkan", dalil: "\"...Apabila telah datang waktu yang ditentukan bagi mereka, tidaklah mereka dapat mengundurkannya barang sesaat pun...\" (QS. Al-A'raf: 34)", tadabbur: "Allah menunda atau mengakhirkan sesuatu hingga waktu yang paling tepat.", storyTitle: "Penundaan Pembebasan Makkah Hingga Waktu yang Paling Matang", storyBody: "Umat Islam sangat merindukan kembali ke Makkah sejak awal hijrah, namun Al-Mu'akhkhir mengakhirkan penaklukan Makkah hingga tahun ke-8 Hijriah saat kekuatan iman dan strategi dakwah telah matang sempurna.", caseTitle: "Sabar Menanti Jodoh, Keturunan, atau Kesuksesan Karier", caseProblem: "Seseorang merasa gelisah karena teman-teman sebayanya sudah menikah atau mapan lebih dahulu.", caseSolution: "Percayalah pada waktu terbaik pilihan Al-Mu'akhkhir. Gunakan masa penantian untuk memantaskan diri dan memperbanyak amal kebaikan.", wisdoms: ["Bersabar dan berprasangka baik atas segala hal yang belum terwujud saat ini.", "Mengakhirkan kepentingan ego pribadi demi kemaslahatan bersama.", "Memanfaatkan sisa usia sebelum datangnya ajal yang tidak bisa diundur."] },
+      { id: 73, arabic: "الأوَّلُ", latin: "Al-Awwal", meaning: "Yang Maha Awal", dalil: "\"Dialah Yang Awal dan Yang Akhir, Yang Zhahir dan Yang Bathin...\" (QS. Al-Hadid: 3)", tadabbur: "Allah telah ada sebelum segala sesuatu diciptakan; tiada permulaan bagi keberadaan-Nya.", storyTitle: "Doa Rasulullah ﷺ Mengakui Keberadaan Allah Sebelum Segala Sesuatu", storyBody: "Dalam doa menjelang tidur, Rasulullah ﷺ mengajarkan: 'Ya Allah, Engkaulah Al-Awwal yang tidak ada sesuatu pun sebelum-Mu...' Mengakui bahwa seluruh nikmat berawal dari karunia-Nya.", caseTitle: "Mengawali Setiap Aktivitas Penting dengan Bismillah dan Doa", caseProblem: "Rutinitas harian sering dimulai dengan langsung membuka ponsel dan media sosial begitu bangun tidur.", caseSolution: "Jadikan mengingat Al-Awwal sebagai pembuka hari dengan doa bangun tidur, shalat Subuh berjamaah, dan tilawah singkat sebelum membuka gawai.", wisdoms: ["Mengawali setiap langkah dan pekerjaan dengan menyebut nama Allah.", "Menjadi yang terdepan dalam berlomba-lomba melakukan kebaikan.", "Menyadari bahwa seluruh sumber kehidupan berasal dari Allah."] },
+      { id: 74, arabic: "الآخِرُ", latin: "Al-Akhir", meaning: "Yang Maha Akhir", dalil: "\"Dialah Yang Awal dan Yang Akhir, Yang Zhahir dan Yang Bathin...\" (QS. Al-Hadid: 3)", tadabbur: "Allah tetap kekal abadi setelah seluruh alam semesta dan makhluk binasa.", storyTitle: "Kesadaran Abu Bakar Ash-Shiddiq r.a. tentang Kefanaan Dunia", storyBody: "Ketika menasihati para sahabat, Abu Bakar r.a. selalu mengingatkan bahwa dunia ini fana dan akan berakhir, sedangkan Allah Al-Akhir tetap kekal dan kepada-Nyalah seluruh amal kembali.", caseTitle: "Mengakhiri Hari dan Setiap Majelis dengan Istighfar serta Doa Kafaratul Majelis", caseProblem: "Setelah rapat panjang atau berkumpul bersama teman, sering kali terselip ucapan yang kurang bermanfaat.", caseSolution: "Tutup setiap pertemuan dengan doa kafaratul majelis dan akhiri hari dengan istighfar mengharap husnul khatimah dari Al-Akhir.", wisdoms: ["Memohon akhir kehidupan yang baik (husnul khatimah) dalam setiap doa.", "Tidak terlena oleh gemerlap dunia yang bersifat sementara.", "Menutup setiap aktivitas dengan rasa syukur dan istighfar."] },
+      { id: 75, arabic: "الظَّاهِرُ", latin: "Azh-Zhahir", meaning: "Yang Maha Nyata", dalil: "\"Dialah Yang Awal dan Yang Akhir, Yang Zhahir dan Yang Bathin...\" (QS. Al-Hadid: 3)", tadabbur: "Keberadaan dan kekuasaan Allah tampak nyata melalui tanda-tanda ciptaan-Nya di alam semesta.", storyTitle: "Keyakinan Seorang Badui Melihat Jejak Unta dan Alam Semesta", storyBody: "Ketika ditanya bagaimana ia mengenal keberadaan Allah, seorang Badui menjawab: 'Jejak kotoran unta menunjukkan adanya unta, dan jejak kaki menunjukkan ada yang berjalan. Maka langit yang bertabur bintang dan bumi yang terhampar ini pasti menunjukkan adanya Pencipta Yang Maha Nyata (Azh-Zhahir).'", caseTitle: "Menampilkan Identitas Akhlak Muslim yang Nyata dalam Pergaulan", caseProblem: "Seseorang rajin beribadah secara ritual, namun perilaku sehari-harinya di tempat umum kurang mencerminkan keramahan dan kedisiplinan.", caseSolution: "Wujudkan nilai-nilai Islam secara nyata melalui disiplin antre, menjaga kebersihan lingkungan, dan keramahan kepada sesama.", wisdoms: ["Membaca ayat-ayat kauniyah (tanda kebesaran Allah di alam semesta).", "Menjaga keselarasan antara keimanan di hati dan perilaku nyata sehari-hari.", "Menampakkan akhlak Islam yang damai dan menyejukkan."] },
+      { id: 76, arabic: "الْبَاطِنُ", latin: "Al-Bathin", meaning: "Yang Maha Ghaib", dalil: "\"...Yang Zhahir dan Yang Bathin; dan Dia Maha Mengetahui segala sesuatu.\" (QS. Al-Hadid: 3)", tadabbur: "Hakikat zat Allah tidak terjangkau oleh pancaindra manusia di dunia, namun Dia sangat dekat.", storyTitle: "Amalan Rahasia Khalifah Ali bin Abi Thalib r.a. di Malam Hari", storyBody: "Setelah wafatnya Ali bin Abi Thalib r.a., ditemukan bekas memar di punggung beliau karena kebiasaan memanggul karung makanan secara diam-diam di malam hari untuk fakir miskin di Madinah tanpa seorang pun tahu siapa pemberinya, semata-mata mengharap ridha Al-Bathin.", caseTitle: "Memiliki Amal Rahasia yang Hanya Diketahui oleh Diri Sendiri dan Allah", caseProblem: "Kebiasaan membagikan aktivitas ibadah atau sedekah di media sosial terkadang mengurangi kemurnian keikhlasan.", caseSolution: "Pelihara minimal satu amal saleh rahasia—seperti sedekah subuh atau doa malam untuk saudara—yang hanya diketahui oleh Al-Bathin.", wisdoms: ["Menjaga amalan tersembunyi (khafi) untuk melatih keikhlasan hati.", "Membersihkan batin dari penyakit hati yang tidak terlihat oleh manusia.", "Beriman kepada hal-hal ghaib yang dikabarkan oleh Al-Qur'an dan Sunnah."] },
+      { id: 77, arabic: "الْوَالِي", latin: "Al-Wali", meaning: "Yang Maha Memerintah", dalil: "\"...Dan tidak ada pelindung (Al-Wali) bagi mereka selain Dia.\" (QS. Ar-Ra'd: 11)", tadabbur: "Allah mengendalikan dan mengatur seluruh urusan alam semesta secara langsung.", storyTitle: "Ketaatan Penuh Sahabat terhadap Perintah Allah dalam Peristiwa Pengalihan Kiblat", storyBody: "Ketika turun perintah mengalihkan kiblat dari Baitul Maqdis ke Ka'bah di tengah shalat, para sahabat langsung memutar arah shalat mereka tanpa ragu sebagai bukti ketundukan total kepada Al-Wali.", caseTitle: "Menjalankan Tanggung Jawab Kepemimpinan Keluarga dengan Amanah", caseProblem: "Kesibukan pekerjaan membuat peran pembinaan akhlak anak di rumah sering terabaikan.", caseSolution: "Sadari bahwa setiap pemimpin akan dimintai pertanggungjawaban oleh Al-Wali. Luangkan waktu berkualitas untuk membimbing dan mendoakan keluarga.", wisdoms: ["Tunduk dan patuh terhadap perintah Allah sebagai Penguasa alam semesta.", "Menjalankan amanah kepemimpinan di rumah maupun masyarakat dengan adil.", "Berserah diri kepada pengaturan Allah yang Maha Sempurna."] },
+      { id: 78, arabic: "الْمُتَعَالِي", latin: "Al-Muta'ali", meaning: "Yang Maha Tinggi", dalil: "\"Yang mengetahui semua yang ghaib dan yang nampak; Yang Maha Besar lagi Maha Tinggi (Al-Muta'ali).\" (QS. Ar-Ra'd: 9)", tadabbur: "Allah Maha Tinggi dan suci dari segala batasan serta sifat-sifat makhluk.", storyTitle: "Keagungan Dzikir Nabi Yunus dan Para Malaikat Penyangga 'Arsy", storyBody: "Para malaikat di langit senantiasa bertasbih menyucikan Al-Muta'ali dari segala kekurangan dan memohonkan ampunan bagi orang-orang beriman di bumi.", caseTitle: "Menjaga Standar Moral yang Tinggi di Tengah Lingkungan yang Permisif", caseProblem: "Lingkungan sekitar menganggap wajar perilaku curang atau berkata kasar.", caseSolution: "Pertahankan standar akhlak yang luhur dengan mengagungkan sifat Al-Muta'ali, tanpa merasa lebih suci atau merendahkan orang lain.", wisdoms: ["Menyucikan Allah dari segala sifat kekurangan dan penyerupaan dengan makhluk.", "Menjaga keluhuran budi pekerti dalam ucapan dan perbuatan.", "Memiliki orientasi hidup yang tinggi menuju ridha Allah."] },
+      { id: 79, arabic: "الْبَرُّ", latin: "Al-Barr", meaning: "Yang Maha Penderma / Baik", dalil: "\"Sesungguhnya kami dahulu menyembah-Nya. Sesungguhnya Dialah Yang Maha Melimpahkan Kebaikan (Al-Barr) lagi Maha Penyayang.\" (QS. Ath-Thur: 28)", tadabbur: "Kebaikan dan kemurahan Allah sangat luas kepada hamba-hamba-Nya yang berbakti.", storyTitle: "Bakti Uwais Al-Qarni kepada Ibunya yang Membuatnya Terkenal di Langit", storyBody: "Uwais Al-Qarni tidak pernah sempat bertemu Rasulullah ﷺ secara langsung karena merawat ibunya yang lumpuh dengan penuh kebaikan. Namun Rasulullah ﷺ menyebutnya sebagai penghuni bumi yang doanya mustajab karena baktinya yang luar biasa.", caseTitle: "Memprioritaskan Bakti kepada Kedua Orang Tua (Birrul Walidain)", caseProblem: "Kesibukan pribadi membuat kita jarang menghubungi atau mengunjungi orang tua.", caseSolution: "Teladani sifat Al-Barr dengan memuliakan orang tua, meluangkan waktu mendengar cerita mereka, dan mencukupi kebutuhan mereka dengan penuh cinta.", wisdoms: ["Berbakti kepada kedua orang tua sebagai pintu utama keberkahan hidup.", "Memperbanyak amal kebajikan (al-birr) kepada kerabat, anak yatim, dan tetangga.", "Mensyukuri limpahan kebaikan Allah yang tidak terhitung jumlahnya."] },
+      { id: 80, arabic: "التَّوَابُ", latin: "At-Tawwab", meaning: "Yang Maha Penerima Taubat", dalil: "\"...Sesungguhnya Allah Maha Penerima taubat lagi Maha Penyayang.\" (QS. Al-Baqarah: 37)", tadabbur: "Allah senantiasa membukakan pintu taubat dan menerima kembalinya hamba yang menyesal.", storyTitle: "Kisah Taubatnya Ma'iz dan Wanita Ghamidiyah di Masa Nabi ﷺ", storyBody: "Karena penyesalan mendalam atas dosa yang dilakukan, mereka datang menemui Rasulullah ﷺ untuk bertaubat dengan tulus hingga Nabi bersabda bahwa taubat tersebut begitu agung hingga seandainya dibagikan kepada penduduk Madinah niscaya mencukupi mereka.", caseTitle: "Memulai Lembaran Baru Tanpa Terjebak Rasa Bersalah Berkepanjangan", caseProblem: "Seseorang terus-menerus menyalahkan diri sendiri atas kesalahan masa lalu sehingga sulit melangkah maju.", caseSolution: "Ketuk pintu At-Tawwab dengan taubat nasuha (menyesal, berhenti, dan bertekad tidak mengulangi), lalu fokuslah mengisi hari ini dengan kebaikan.", wisdoms: ["Bersegera bertaubat setiap kali tergelincir dalam kesalahan.", "Menerima permintaan maaf orang lain dengan tangan terbuka.", "Tidak pernah mengungkit masa lalu kelam seseorang yang telah bertaubat."] },
+      { id: 81, arabic: "الْمُنْتَقِمُ", latin: "Al-Muntaqim", meaning: "Yang Maha Pemberi Balasan", dalil: "\"...Sesungguhnya Kami akan memberikan balasan kepada orang-orang yang berdosa.\" (QS. As-Sajdah: 22)", tadabbur: "Allah menjatuhkan balasan yang adil kepada orang-orang zalim yang terus-menerus membangkang.", storyTitle: "Balasan Adil atas Kezaliman Fir'aun di Laut Merah", storyBody: "Setelah berulang kali diberi peringatan melalui berbagai mukjizat Nabi Musa a.s. namun tetap menindas Bani Israil, Allah Al-Muntaqim menenggelamkan Fir'aun beserta bala tentaranya di Laut Merah sebagai balasan yang setimpal.", caseTitle: "Menyerahkan Urusan Kezaliman kepada Allah Tanpa Membalas Secara Ilegal", caseProblem: "Seseorang ditipu atau difitnah oleh pihak yang berkuasa sehingga sulit mendapatkan keadilan secara langsung.", caseSolution: "Tempuh jalur hukum yang sah dengan sabar, dan serahkan balasan hakikinya kepada Al-Muntaqim karena doa orang yang terzalimi tidak memiliki penghalang di sisi Allah.", wisdoms: ["Menjauhi segala bentuk kezaliman terhadap manusia maupun makhluk lain.", "Tidak mengambil tindakan main hakim sendiri saat disakiti.", "Takut terhadap peringatan dan azab Allah bagi pelaku dosa yang enggan bertaubat."] },
+      { id: 82, arabic: "العَفُوُّ", latin: "Al-Afuww", meaning: "Yang Maha Pemaaf", dalil: "\"...Sesungguhnya Allah Maha Pemaaf lagi Maha Pengampun.\" (QS. An-Nisa': 43)", tadabbur: "Allah menghapuskan catatan dosa hamba-Nya seolah-olah dosa tersebut tidak pernah ada.", storyTitle: "Doa Lailatul Qadar yang Diajarkan Nabi ﷺ kepada Aisyah r.a.", storyBody: "Ketika Aisyah r.a. bertanya doa apa yang paling utama dibaca jika menjumpai malam Lailatul Qadar, Rasulullah ﷺ mengajarkan: 'Allahumma innaka 'afuwwun tuhibbul 'afwa fa'fu 'anni' (Ya Allah, Engkau Maha Pemaaf dan mencintai pemaafan, maka maafkanlah aku).", caseTitle: "Menghapus Rasa Dendam dari Hati Sebelum Tidur", caseProblem: "Perkataan menyakitkan dari rekan kerja membuat hati terasa sesak dan sulit memaafkan.", caseSolution: "Amalkan kebiasaan sahabat Nabi yang dijamin surga: setiap malam sebelum tidur, maafkan seluruh kesalahan orang lain agar hati bersih dan kita layak mendapat pemaafan Al-Afuww.", wisdoms: ["Memperbanyak doa 'Allahumma innaka afuwwun tuhibbul afwa fa'fu anni'.", "Memaafkan kesalahan orang lain secara total tanpa menyisakan dendam.", "Mengakui keterbatasan diri dan terus memohon penghapusan dosa."] },
+      { id: 83, arabic: "الرَّؤُوفُ", latin: "Ar-Ra'uf", meaning: "Yang Maha Pengasuh / Belas Kasih", dalil: "\"...Sesungguhnya Allah Maha Pengasih lagi Maha Penyayang kepada manusia.\" (QS. Al-Baqarah: 143)", tadabbur: "Belas kasih Allah sangat mendalam sehingga Dia meringankan beban hamba-hamba-Nya.", storyTitle: "Keringanan Syariat (Rukhshah) bagi Musafir dan Orang Sakit", storyBody: "Wujud nyata belas kasih Ar-Ra'uf tampak dalam syariat Islam yang memberikan keringanan menjamak dan mengqashar shalat saat safar, serta bolehnya berbuka puasa bagi orang sakit atau musafir agar agama ini tidak memberatkan hamba-Nya.", caseTitle: "Menunjukkan Empati dan Kepedulian kepada Rekan yang Sedang Kesulitan", caseProblem: "Seorang rekan tim sedang sakit atau menghadapi musibah keluarga sehingga kinerjanya menurun.", caseSolution: "Tunjukkan belas kasih Ar-Ra'uf dengan membantu meringankan beban tugasnya sementara waktu dan memberikan dukungan moral.", wisdoms: ["Menyayangi sesama manusia dengan penuh kelembutan dan empati.", "Memudahkan urusan orang lain dan tidak mempersulit hal yang mudah.", "Mensyukuri segala kemudahan dan keringanan dalam syariat Islam."] },
+      { id: 84, arabic: "مَالِكُ الْمُلْكِ", latin: "Malikul Mulk", meaning: "Yang Maha Penguasa Kerajaan", dalil: "\"Katakanlah: 'Wahai Tuhan Yang mempunyai kerajaan (Malikul Mulk), Engkau berikan kerajaan kepada orang yang Engkau kehendaki...'\" (QS. Ali 'Imran: 26)", tadabbur: "Allah pemilik mutlak seluruh kekuasaan; Dia memberi dan mencabut kekuasaan dari siapa pun.", storyTitle: "Nasihat Khalifah Harun Ar-Rasyid dan Bahlul tentang Seteguk Air", storyBody: "Bahlul bertanya kepada Khalifah Harun Ar-Rasyid: 'Jika engkau sangat kehausan di padang pasir, relakah engkau menukar separuh kerajaanmu demi seteguk air?' Khalifah menjawab: 'Ya.' Bahlul berkata: 'Kalau begitu jangan sombong dengan kerajaan yang nilainya hanya seteguk air di hadapan Malikul Mulk.'", caseTitle: "Menyikapi Pergantian Kepemimpinan dan Dinamika Karier dengan Bijak", caseProblem: "Seseorang merasa kecewa berat ketika masa jabatannya berakhir atau tidak terpilih dalam pemilihan.", caseSolution: "Sadari bahwa jabatan hanyalah pinjaman sementara dari Malikul Mulk. Terimalah pergantian posisi dengan lapang dada dan teruslah berkarya.", wisdoms: ["Tidak terobsesi mengejar jabatan dengan cara-cara yang tidak halal.", "Menggunakan kekuasaan dan harta sebagai amanah yang akan dipertanggungjawabkan.", "Rida terhadap setiap ketetapan Allah dalam memberi dan mengambil nikmat."] },
+      { id: 85, arabic: "ذُوالْجَلاَلِ وَالإكْرَامِ", latin: "Dzul Jalali Wal Ikram", meaning: "Yang Maha Pemilik Kebesaran dan Kemuliaan", dalil: "\"Maha Agung nama Tuhanmu Yang Mempunyai Kebesaran dan Karunia.\" (QS. Ar-Rahman: 78)", tadabbur: "Allah menyatukan keagungan yang menggetarkan sekaligus kemuliaan yang penuh kasih.", storyTitle: "Anjuran Rasulullah ﷺ Melazimkan Dzikir Ya Dzal Jalali Wal Ikram", storyBody: "Rasulullah ﷺ bersabda: 'Lazimkanlah (perbanyaklah membaca) Ya Dzal Jalali wal Ikram!' Karena nama agung ini memadukan rasa takut akan kebesaran Allah sekaligus harapan penuh atas kemuliaan karunia-Nya.", caseTitle: "Menyeimbangkan Rasa Takut (Khauf) dan Harap (Raja') kepada Allah", caseProblem: "Terkadang seseorang terlalu takut hingga putus asa, atau sebaliknya terlalu santai bermaksiat karena merasa Allah pasti memaafkan.", caseSolution: "Hayati Dzul Jalali wal Ikram untuk menyeimbangkan hati: takut melanggar larangan-Nya karena kebesaran-Nya, sekaligus optimis berharap rahmat karena kemuliaan-Nya.", wisdoms: ["Memperbanyak bacaan 'Ya Dzal Jalali wal Ikram' dalam doa dan setelah shalat.", "Memuliakan sesama muslim dengan sikap hormat dan santun.", "Menjaga keseimbangan antara rasa takut dan harap kepada Allah."] },
+      { id: 86, arabic: "الْمُقْسِطُ", latin: "Al-Muqsith", meaning: "Yang Maha Pemberi Keadilan", dalil: "\"...Sesungguhnya Allah menyukai orang-orang yang berlaku adil (Al-Muqsith).\" (QS. Al-Ma'idah: 42)", tadabbur: "Allah menegakkan keadilan yang seimbang antara pihak yang terzalimi dan yang menzalimi.", storyTitle: "Keadilan Rasulullah ﷺ dalam Membagi Harta dan Perhatian", storyBody: "Rasulullah ﷺ senantiasa memastikan setiap orang mendapatkan haknya secara proporsional tanpa membeda-bedakan antara sahabat yang kaya maupun miskin, sehingga seluruh sahabat merasa dicintai secara adil.", caseTitle: "Menjaga Keseimbangan Hak Diri, Keluarga, dan Pekerjaan", caseProblem: "Terlalu fokus bekerja lembur membuat hak waktu istirahat tubuh dan hak kebersamaan keluarga terabaikan.", caseSolution: "Terapkan keadilan Al-Muqsith dengan menunaikan hak Allah, hak tubuh, hak keluarga, dan hak pekerjaan secara seimbang.", wisdoms: ["Berlaku adil kepada diri sendiri, keluarga, dan masyarakat.", "Menunaikan hak orang lain secara penuh tanpa mengurangi takaran.", "Mendamaikan dua pihak yang bertikai dengan adil."] },
+      { id: 87, arabic: "الْجَامِعُ", latin: "Al-Jami'", meaning: "Yang Maha Mengumpulkan", dalil: "\"Ya Tuhan kami, sesungguhnya Engkau mengumpulkan manusia untuk (menerima pembalasan pada) hari yang tak ada keraguan padanya.\" (QS. Ali 'Imran: 9)", tadabbur: "Allah mengumpulkan seluruh manusia di Padang Mahsyar serta menyatukan hati orang beriman.", storyTitle: "Persaudaraan Kaum Muhajirin dan Anshar di Madinah", storyBody: "Allah Al-Jami' menyatukan hati kaum Muhajirin dari Makkah dan kaum Anshar di Madinah dalam ikatan persaudaraan iman yang begitu erat hingga mereka saling berbagi tempat tinggal dan usaha dengan penuh keikhlasan.", caseTitle: "Menjadi Perekat Persatuan di Lingkungan Keluarga Besar dan Masyarakat", caseProblem: "Perbedaan pilihan atau kesalahpahaman kecil membuat silaturahmi antar kerabat menjadi renggang.", caseSolution: "Jadilah jembatan kebaikan yang menyatukan kembali silaturahmi keluarga dengan mengadakan pertemuan hangat dan saling memaafkan.", wisdoms: ["Menjaga silaturahmi dan persatuan ukhuwah Islamiyah.", "Mengumpulkan sifat-sifat terpuji dalam diri seorang muslim.", "Mempersiapkan diri menghadapi hari dikumpulkannya seluruh manusia di akhirat."] },
+      { id: 88, arabic: "الْغَنِيُّ", latin: "Al-Ghaniyy", meaning: "Yang Maha Kaya", dalil: "\"...Dan Allah Maha Kaya lagi Maha Penyantun.\" (QS. Al-Baqarah: 263)", tadabbur: "Allah Maha Kaya dan tidak membutuhkan siapa pun, sedangkan seluruh makhluk bergantung pada-Nya.", storyTitle: "Hadis Qudsi tentang Kekayaan Mutlak Allah Al-Ghaniyy", storyBody: "Dalam hadis qudsi Allah berfirman bahwa seandainya seluruh manusia dan jin dari awal hingga akhir zaman berkumpul lalu masing-masing meminta seluruh keinginannya dan Allah memberinya, hal itu tidak mengurangi kekayaan Al-Ghaniyy sedikit pun melainkan seperti jarum yang dicelupkan ke samudra.", caseTitle: "Menjaga Harga Diri dengan Tidak Meminta-Minta kepada Manusia", caseProblem: "Seseorang mudah mengeluh dan meminta bantuan finansial kepada orang lain padahal masih mampu berusaha.", caseSolution: "Sandarkan kebutuhan kepada Al-Ghaniyy, bekerjalah dengan penuh kehormatan, dan jaga tangan agar lebih sering memberi daripada meminta.", wisdoms: ["Merasa kaya hati dengan bertawakal kepada Allah Yang Maha Kaya.", "Menyadari bahwa ibadah kita bermanfaat bagi diri kita sendiri, bukan menambah kekayaan Allah.", "Gemar berbagi kepada sesama karena yakin kekayaan Allah tidak pernah habis."] },
+      { id: 89, arabic: "الْمُغْنِي", latin: "Al-Mughni", meaning: "Yang Maha Pemberi Kekayaan", dalil: "\"...Dan bahwasanya Dialah yang memberikan kekayaan dan memberikan kecukupan.\" (QS. An-Najm: 48)", tadabbur: "Allah menganugerahkan kecukupan dan kekayaan hati maupun harta kepada hamba-Nya.", storyTitle: "Doa Rasulullah ﷺ Memohon Kekayaan Jiwa dan Kecukupan Halal", storyBody: "Rasulullah ﷺ sering berdoa: 'Allahummakfini bihalalika 'an haramika wa aghnini bifadhlika 'amman siwaka' (Ya Allah, cukupkanlah aku dengan rezeki halal-Mu dari yang haram, dan kayakanlah aku dengan karunia-Mu sehingga tidak bergantung selain kepada-Mu).", caseTitle: "Mencari Keberkahan Harta Melalui Jalan Halal dan Sedekah", caseProblem: "Tergiur tawaran investasi ilegal atau pinjaman riba demi cepat kaya secara instan.", caseSolution: "Mohonlah kekayaan yang berkah kepada Al-Mughni melalui jalur bisnis yang halal, sabar bertumbuh, dan rutin bersedekah.", wisdoms: ["Memperbanyak doa memohon kecukupan halal dan terhindar dari utang yang memberatkan.", "Menggunakan kekayaan harta sebagai sarana menolong sesama dan dakwah.", "Bersyukur atas kecukupan yang Allah berikan setiap hari."] },
+      { id: 90, arabic: "اَلْمَانِعُ", latin: "Al-Mani'", meaning: "Yang Maha Mencegah", dalil: "\"...Tidak ada yang dapat mencegah apa yang Engkau berikan, dan tidak ada yang dapat memberi apa yang Engkau cegah...\" (HR. Bukhari & Muslim)", tadabbur: "Allah mencegah keburukan dan bahaya menimpa hamba-Nya sebagai bentuk perlindungan.", storyTitle: "Tercegahnya Pasukan Gajah Abrahah Menghancurkan Ka'bah", storyBody: "Ketika Raja Abrahah mengerahkan pasukan gajah untuk meruntuhkan Ka'bah, Allah Al-Mani' mencegah rencana jahat tersebut dengan mengirimkan burung Ababil sehingga rumah suci Allah tetap terjaga.", caseTitle: "Berbaik Sangka Ketika Terhalang Mendapatkan Sesuatu yang Diinginkan", caseProblem: "Seseorang gagal membeli barang atau batal menjalin kerja sama tertentu padahal sudah sangat berharap.", caseSolution: "Sadari bahwa pencegahan dari Al-Mani' sering kali merupakan bentuk kasih sayang Allah untuk menyelamatkan kita dari kerugian besar di masa depan.", wisdoms: ["Mencegah diri, keluarga, dan lisan dari perbuatan maksiat dan kemungkaran.", "Berbaik sangka atas setiap keinginan yang ditahan oleh Allah.", "Membaca dzikir setelah shalat yang mengakui kuasa Al-Mani'."] },
+      { id: 91, arabic: "الضَّارَّ", latin: "Adh-Dharr", meaning: "Yang Maha Penimpa Kemudaratan", dalil: "\"Dan jika Allah menimpakan sesuatu kemudaratan kepadamu, maka tidak ada yang dapat menghilangkannya kecuali Dia.\" (QS. Yunus: 107)", tadabbur: "Segala ujian atau musibah hanya terjadi atas izin Allah sebagai peringatan atau penghapus dosa.", storyTitle: "Kesabaran Ummu Salamah r.a. Saat Ditinggal Wafat Suaminya", storyBody: "Ketika suaminya Abu Salamah wafat, Ummu Salamah mengucapkan doa istirja' ('Inna lillahi wa inna ilaihi raji'un') dan memohon agar Allah mengganti musibahnya dengan yang lebih baik. Allah pun menggantinya dengan menikahkan beliau bersama Rasulullah ﷺ.", caseTitle: "Menghadapi Musibah atau Sakit dengan Doa Istirja' dan Kesabaran", caseProblem: "Musibah kehilangan barang atau sakit mendadak sering membuat hati mengeluh dan menyalahkan keadaan.", caseSolution: "Ucapkan 'Inna lillahi wa inna ilaihi raji'un', perbanyak istighfar, dan mohon kesembuhan hanya kepada Allah karena tidak ada bahaya yang terjadi tanpa izin-Nya.", wisdoms: ["Tidak menimpakan bahaya atau gangguan kepada sesama manusia dan lingkungan.", "Bersabar dan melakukan introspeksi diri ketika tertimpa musibah.", "Tidak takut pada takhayul atau ramalan karena manfaat dan mudarat hanya di tangan Allah."] },
+      { id: 92, arabic: "النَّافِعُ", latin: "An-Nafi'", meaning: "Yang Maha Memberi Manfaat", dalil: "\"...Dan jika Allah menghendaki kebaikan bagi kamu, maka tak ada yang dapat menolak karunia-Nya.\" (QS. Yunus: 107)", tadabbur: "Segala manfaat dan kebaikan hakiki bersumber dari karunia Allah semata.", storyTitle: "Sabda Rasulullah ﷺ tentang Manusia Terbaik adalah yang Paling Bermanfaat", storyBody: "Rasulullah ﷺ menegaskan dalam hadis sahih: 'Khairunnas anfa'uhum linnas' (Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya). Prinsip inilah yang menjadi ruh pengabdian para sahabat sepanjang hidup mereka.", caseTitle: "Menjadikan Keahlian Profesi sebagai Sarana Manfaat bagi Masyarakat", caseProblem: "Keahlian di bidang teknologi, pendidikan, kesehatan, atau kerajinan hanya digunakan untuk kepentingan pribadi.", caseSolution: "Teladani An-Nafi' dengan menyisihkan waktu atau ilmu untuk mengedukasi dan membantu masyarakat sekitar secara sukarela.", wisdoms: ["Berusaha menjadi pribadi yang selalu membawa manfaat di mana pun berada.", "Memohon ilmu yang bermanfaat ('Allahumma inni as'aluka ilman nafi'an') setiap pagi.", "Menjauhi aktivitas yang sia-sia dan tidak memberi nilai tambah."] },
+      { id: 93, arabic: "النُّورُ", latin: "An-Nur", meaning: "Yang Maha Bercahaya", dalil: "\"Allah (Pemberi) cahaya (kepada) langit dan bumi...\" (QS. An-Nur: 35)", tadabbur: "Allah menerangi langit dan bumi serta memberi cahaya petunjuk ke dalam hati orang beriman.", storyTitle: "Cahaya Hidayah di Hati Mush'ab bin Umair r.a.", storyBody: "Mush'ab bin Umair dulunya pemuda paling mewah di Makkah. Namun setelah hatinya disentuh cahaya Al-Qur'an dari An-Nur, ia rela meninggalkan kemewahan dunia demi menjadi duta dakwah pertama di Madinah dengan penuh kebahagiaan batin.", caseTitle: "Menjaga Cahaya Hati di Tengah Gelapnya Informasi Negatif", caseProblem: "Paparan konten negatif dan gosip membuat hati terasa gelisah dan sulit khusyuk beribadah.", caseSolution: "Terangi kembali hati dengan cahaya An-Nur melalui tilawah Al-Qur'an, shalat tahajud, dan berteman dengan orang-orang saleh.", wisdoms: ["Memperbanyak doa memohon cahaya di hati, penglihatan, pendengaran, dan langkah.", "Menjadikan Al-Qur'an sebagai cahaya penerang dalam mengambil keputusan hidup.", "Menjadi teladan kebaikan yang menerangi lingkungan sekitar."] },
+      { id: 94, arabic: "الْهَادِي", latin: "Al-Hadi", meaning: "Yang Maha Pemberi Petunjuk", dalil: "\"...Dan cukuplah Tuhanmu menjadi Pemberi petunjuk dan Penolong.\" (QS. Al-Furqan: 31)", tadabbur: "Allah membimbing hamba-hamba-Nya menuju jalan kebenaran dan keselamatan.", storyTitle: "Perjalanan Hidayah Umar bin Khattab r.a. Setelah Mendengar Surah Thaha", storyBody: "Umar bin Khattab awalnya berangkat menghunus pedang untuk menentang Islam. Namun setelah mendengar lantunan ayat-ayat awal Surah Thaha di rumah adiknya, Allah Al-Hadi membalikkan hatinya hingga beliau memeluk Islam dan menjadi pembela utama dakwah.", caseTitle: "Memohon Petunjuk melalui Shalat Istikharah Saat Bimbang Memilih", caseProblem: "Seseorang dihadapkan pada dua pilihan besar dalam pendidikan, karier, atau pasangan hidup dan merasa bimbang.", caseSolution: "Lakukan shalat Istikharah dan memohonlah bimbingan kepada Al-Hadi, karena hanya Allah yang mengetahui pilihan terbaik bagi dunia dan akhirat kita.", wisdoms: ["Memohon petunjuk jalan yang lurus ('Ihdinash shirathal mustaqim') di setiap rakaat shalat.", "Menyampaikan nasihat kebaikan kepada sesama dengan lemah lembut.", "Bersyukur atas nikmat hidayah Islam dan istiqamah menjaganya."] },
+      { id: 95, arabic: "الْبَدِيعُ", latin: "Al-Badi'", meaning: "Yang Maha Pencipta Keindahan", dalil: "\"Allah Pencipta langit dan bumi (Al-Badi'), dan bila Dia berkehendak sesuatu, maka Dia hanya mengatakan kepadanya: 'Jadilah!'\" (QS. Al-Baqarah: 117)", tadabbur: "Allah menciptakan alam semesta dengan keindahan dan keunikan yang belum pernah ada sebelumnya.", storyTitle: "Keindahan Seni Arsitektur dan Kaligrafi Peradaban Islam", storyBody: "Terinspirasi oleh keindahan ciptaan Al-Badi' dan sabda Nabi bahwa Allah Maha Indah dan mencintai keindahan, para ilmuwan dan seniman muslim melahirkan karya arsitektur, geometri, dan kaligrafi yang memukau dunia.", caseTitle: "Menjaga Estetika, Kerapian, dan Kebersihan Ruang Kerja maupun Rumah", caseProblem: "Meja kerja atau kamar yang berantakan sering membuat pikiran ikut terasa jenuh dan tidak fokus.", caseSolution: "Teladani keindahan Al-Badi' dengan merapikan ruang belajar, menjaga kebersihan halaman, dan berkarya secara estetis serta teratur.", wisdoms: ["Mencintai keindahan, kerapian, dan kebersihan dalam kehidupan sehari-hari.", "Mengagumi keindahan alam ciptaan Allah tanpa merusaknya.", "Menghasilkan karya-karya kreatif yang indah dan bermanfaat bagi umat."] },
+      { id: 96, arabic: "اَلْبَاقِي", latin: "Al-Baqi", meaning: "Yang Maha Kekal", dalil: "\"Dan tetap kekal Wajah Tuhanmu yang mempunyai kebesaran dan kemuliaan.\" (QS. Ar-Rahman: 27)", tadabbur: "Keberadaan Allah abadi selamanya, tidak akan pernah punah atau mengalami perubahan.", storyTitle: "Nasihat Rasulullah ﷺ tentang Harta yang Kekal (Sedekah)", storyBody: "Ketika keluarga Nabi menyembelih seekor kambing dan menyedekahkan hampir seluruhnya kecuali bagian bahu, Aisyah r.a. berkata: 'Tidak ada yang tersisa kecuali bahunya.' Nabi tersenyum dan bersabda: 'Justru semuanya kekal (menjadi pahala di sisi Al-Baqi) kecuali bagian bahunya.'", caseTitle: "Berinvestasi pada Amal Jariyah yang Pahalanya Terus Mengalir", caseProblem: "Sebagian besar penghasilan habis untuk membeli barang yang nilainya cepat menyusut.", caseSolution: "Sisihkan sebagian harta untuk wakaf Al-Qur'an, pembangunan sumur, atau beasiswa pendidikan yang pahalanya kekal di sisi Al-Baqi.", wisdoms: ["Mengutamakan kehidupan akhirat yang kekal dibandingkan kesenangan dunia yang fana.", "Memperbanyak amal jariyah, ilmu bermanfaat, dan mendidik anak saleh.", "Tidak terlalu bersedih atas kehilangan materi duniawi yang sifatnya sementara."] },
+      { id: 97, arabic: "الْوَارِثُ", latin: "Al-Warits", meaning: "Yang Maha Pewaris", dalil: "\"Dan sesungguhnya Kamilah yang menghidupkan dan mematikan dan Kami (pulalah) yang mewarisi.\" (QS. Al-Hijr: 23)", tadabbur: "Allah tetap kekal mewarisi seluruh alam semesta setelah semua pemilik sementara tiada.", storyTitle: "Kedermawanan Para Sahabat yang Menyadari Harta Hanyalah Titipan", storyBody: "Para sahabat seperti Abu Bakar, Umar, dan Utsman berlomba-lomba menginfakkan harta mereka di jalan Allah karena mereka sadar bahwa pada akhirnya seluruh bumi dan seisinya akan kembali diwarisi oleh Al-Warits.", caseTitle: "Menyiapkan Warisan Ilmu dan Akhlak Terbaik bagi Generasi Penerus", caseProblem: "Orang tua terkadang hanya fokus mewariskan harta benda, namun lupa mewariskan nilai ibadah dan adab kepada anak-anaknya.", caseSolution: "Sadari bahwa harta akan habis, sedangkan warisan iman, ilmu, dan akhlak mulia akan menjadi bekal keselamatan generasi penerus.", wisdoms: ["Menyadari bahwa kepemilikan kita atas rumah, tanah, dan harta hanyalah titipan sementara.", "Menggunakan harta titipan Allah sesuai aturan pemilik sejatinya.", "Mewariskan nilai-nilai kebaikan dan ilmu bermanfaat kepada keluarga."] },
+      { id: 98, arabic: "الرَّشِيدُ", latin: "Ar-Rasyid", meaning: "Yang Maha Pandai / Tepat", dalil: "\"...Sesungguhnya engkau benar-benar orang yang sangat penyantun lagi pandai (Rasyid).\" (QS. Hud: 87)", tadabbur: "Segala rencana dan bimbingan Allah selalu tepat sasaran menuju kebaikan.", storyTitle: "Kecerdasan Strategi Salman Al-Farisi r.a. pada Perang Khandaq", storyBody: "Ketika pasukan sekutu mengepung Madinah dengan jumlah besar, Salman Al-Farisi mengusulkan penggalian parit di sisi utara kota atas bimbingan ilham dari Ar-Rasyid, strategi yang belum pernah dikenal bangsa Arab sehingga menyelamatkan kota Madinah.", caseTitle: "Menyusun Rencana Hidup dan Karier dengan Bimbingan Ilmu", caseProblem: "Melangkah dalam usaha atau studi tanpa perencanaan matang sering mengakibatkan pemborosan waktu dan tenaga.", caseSolution: "Mohonlah bimbingan kecerdasan dari Ar-Rasyid, pelajari ilmu yang relevan, dan susun rencana kerja secara terukur dan realistis.", wisdoms: ["Memohon petunjuk dan kecerdasan berpikir ('Rabbana atina min ladunka rahmatan wa hayyi' lana min amrina rasyada').", "Menjadi penasihat yang jujur dan tepat sasaran bagi saudara yang meminta pendapat.", "Bertindak cerdas, terencana, dan tidak ceroboh dalam mengambil keputusan."] },
+      { id: 99, arabic: "الصَّبُورُ", latin: "Ash-Shabur", meaning: "Yang Maha Sabar", dalil: "\"...Sesungguhnya Allah beserta orang-orang yang sabar.\" (QS. Al-Baqarah: 153)", tadabbur: "Allah Maha Sabar atas kelalaian hamba-Nya dan tidak tergesa-gesa menurunkan azab.", storyTitle: "Kesabaran 950 Tahun Nabi Nuh a.s. dalam Berdakwah", storyBody: "Nabi Nuh a.s. berdakwah mengajak kaumnya siang dan malam, secara sembunyi maupun terang-terangan selama 950 tahun dengan penuh kesabaran meneladani Ash-Shabur, meski hanya sedikit dari kaumnya yang beriman.", caseTitle: "Melatih Kesabaran dalam Tiga Ranah: Taat, Menjauhi Maksiat, dan Ujian", caseProblem: "Mudah terpancing emosi di jalan raya, tidak sabar menghadapi proses belajar, atau tergoda melakukan jalan pintas.", caseSolution: "Latih kesabaran meneladani Ash-Shabur dalam tiga hal: sabar menjaga ketaatan ibadah, sabar menahan diri dari maksiat, dan sabar menerima ujian takdir.", wisdoms: ["Menahan amarah dan tidak tergesa-gesa menghakimi orang lain.", "Sabar dan tekun menjalani proses menuju keberhasilan yang halal.", "Memanfaatkan kesabaran Allah yang masih memberi kita waktu untuk memperbaiki diri."] }
+    ];
+
+    // ==================== STATE APLIKASI ====================
+    const STORAGE_KEY = 'noor99_memorized_ids';
+    const NOTES_STORAGE_KEY = 'noor99_personal_notes';
+    let memorizedIds = new Set();
+    let personalNotes = {};
+    let currentFilterMode = 'all';
+    let currentSearchQuery = '';
+    let activeModalId = 1;
+    let activeBookChapter = 'kisah';
+
+    // State Flashcard
+    let flashcardOrder = ASMAUL_HUSNA.map(item => item.id);
+    let flashcardIndex = 0;
+    let isFlashcardShuffled = false;
+    let isFlashcardFlipped = false;
+
+    // State Kuis
+    let quizMode = 'arab-to-meaning';
+    let quizQuestions = [];
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    // ==================== INISIALISASI APLIKASI ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      populateChapterSelect();
+      loadProgressFromStorage();
+      loadNotesFromStorage();
+      updateProgressUI();
+      renderGrid();
+      updateFlashcardUI();
+      setupTouchGestures();
+    });
+
+    function populateChapterSelect() {
+      const selectEl = document.getElementById('modal-chapter-select');
+      if (!selectEl) return;
+      selectEl.innerHTML = ASMAUL_HUSNA.map(item =>
+        `<option value="${item.id}">${item.id}. ${item.latin}</option>`
+      ).join('');
+    }
+
+    function loadProgressFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) memorizedIds = new Set(parsed);
+        }
+      } catch (e) {
+        console.warn('Gagal membaca localStorage:', e);
+      }
+    }
+
+    function saveProgressToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(memorizedIds)));
+      } catch (e) {
+        console.warn('Gagal menyimpan ke localStorage:', e);
+      }
+    }
+
+    function loadNotesFromStorage() {
+      try {
+        const savedNotes = localStorage.getItem(NOTES_STORAGE_KEY);
+        if (savedNotes) {
+          const parsed = JSON.parse(savedNotes);
+          if (parsed && typeof parsed === 'object') personalNotes = parsed;
+        }
+      } catch (e) {
+        console.warn('Gagal membaca catatan tadabbur:', e);
+      }
+    }
+
+    let noteSaveTimer;
+    function savePersonalNote() {
+      const textarea = document.getElementById('modal-personal-note');
+      const badge = document.getElementById('note-saved-badge');
+      if (!textarea) return;
+
+      try {
+        const value = textarea.value;
+        if (value.trim().length > 0) {
+          personalNotes[activeModalId] = value;
+        } else {
+          delete personalNotes[activeModalId];
+        }
+        localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(personalNotes));
+
+        if (badge) {
+          badge.classList.remove('hidden');
+          clearTimeout(noteSaveTimer);
+          noteSaveTimer = setTimeout(() => badge.classList.add('hidden'), 1500);
+        }
+      } catch (e) {
+        console.warn('Gagal menyimpan catatan tadabbur:', e);
+      }
+    }
+
+    function updateProgressUI() {
+      const count = memorizedIds.size;
+      const percentage = Math.round((count / 99) * 100);
+
+      document.getElementById('header-memorized-count').textContent = count;
+      document.getElementById('banner-memorized-count').textContent = count;
+      document.getElementById('progress-percentage').textContent = `${percentage}%`;
+      document.getElementById('progress-bar-fill').style.width = `${percentage}%`;
+
+      document.getElementById('pill-memorized-count').textContent = count;
+      document.getElementById('pill-unmemorized-count').textContent = 99 - count;
+    }
+
+    function toggleMemorized(id, event) {
+      if (event) event.stopPropagation();
+      const item = ASMAUL_HUSNA.find(x => x.id === id);
+      if (!item) return;
+
+      if (memorizedIds.has(id)) {
+        memorizedIds.delete(id);
+        showToast(`"${item.latin}" dihapus dari daftar hafalan`);
+      } else {
+        memorizedIds.add(id);
+        showToast(`Alhamdulillah! "${item.latin}" ditandai sudah hafal`);
+      }
+
+      saveProgressToStorage();
+      updateProgressUI();
+      renderGrid();
+
+      if (!document.getElementById('detail-modal').classList.contains('hidden') && activeModalId === id) {
+        updateModalMemorizeButton(id);
+      }
+      updateFlashcardUI();
+    }
+
+    // ==================== NAVIGASI TAB RESPONSIF ====================
+    function switchTab(tabName) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
+        btn.className = 'nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-emerald-100 hover:text-white hover:bg-emerald-800/70';
+      });
+      const activeDesktopBtn = document.getElementById(`nav-desktop-${tabName}`);
+      if (activeDesktopBtn) {
+        activeDesktopBtn.className = 'nav-btn-desktop px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-gold-500 text-emerald-950 shadow-sm';
+      }
+
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        btn.className = 'nav-btn-mobile flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-slate-500 hover:text-emerald-800 font-medium transition-all';
+      });
+      const activeMobileBtn = document.getElementById(`nav-mobile-${tabName}`);
+      if (activeMobileBtn) {
+        activeMobileBtn.className = 'nav-btn-mobile flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-emerald-800 bg-emerald-50 font-bold transition-all';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== PENCARIAN, FILTER & RENDER GRID ====================
+    function setFilterMode(mode) {
+      currentFilterMode = mode;
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        pill.className = 'filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-cream-100 text-slate-700 hover:bg-cream-200 transition-all';
+      });
+      const activePill = document.getElementById(`filter-${mode}`);
+      if (activePill) {
+        activePill.className = 'filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-emerald-800 text-white shadow-sm transition-all';
+      }
+      renderGrid();
+    }
+
+    function handleSearchAndFilter() {
+      const input = document.getElementById('search-input');
+      currentSearchQuery = input.value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (currentSearchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderGrid();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      currentSearchQuery = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderGrid();
+    }
+
+    function resetFilters() {
+      clearSearch();
+      setFilterMode('all');
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('asmaul-grid');
+      const emptyState = document.getElementById('empty-state');
+
+      const filtered = ASMAUL_HUSNA.filter(item => {
+        if (currentFilterMode === 'memorized' && !memorizedIds.has(item.id)) return false;
+        if (currentFilterMode === 'unmemorized' && memorizedIds.has(item.id)) return false;
+
+        if (currentSearchQuery) {
+          const matchNumber = item.id.toString() === currentSearchQuery;
+          const matchLatin = item.latin.toLowerCase().includes(currentSearchQuery);
+          const matchMeaning = item.meaning.toLowerCase().includes(currentSearchQuery);
+          const matchArabic = item.arabic.includes(currentSearchQuery);
+          return matchNumber || matchLatin || matchMeaning || matchArabic;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(item => {
+        const isMemorized = memorizedIds.has(item.id);
+        return `
+          <article onclick="openDetailModal(${item.id})" class="group bg-white rounded-2xl p-5 border ${isMemorized ? 'border-emerald-500/60 bg-emerald-50/20' : 'border-cream-200'} shadow-soft hover:shadow-md hover:border-emerald-700/50 transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-xl ${isMemorized ? 'bg-emerald-800 text-gold-300' : 'bg-cream-100 text-emerald-900'} font-bold text-xs flex items-center justify-center transition-colors">
+                ${item.id}
+              </span>
+
+              <div class="flex items-center gap-1.5">
+                <button onclick="speakArabic('${item.arabic}', '${item.latin}', event)" title="Dengarkan pelafalan" class="p-2 rounded-xl bg-cream-50 hover:bg-emerald-100 text-emerald-800 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                </button>
+
+                <button onclick="toggleMemorized(${item.id}, event)" title="${isMemorized ? 'Sudah Hafal' : 'Tandai Sudah Hafal'}" class="p-2 rounded-xl ${isMemorized ? 'bg-emerald-800 text-gold-300' : 'bg-cream-50 hover:bg-amber-100 text-slate-400 hover:text-gold-600'} transition-colors">
+                  <svg class="w-4 h-4" fill="${isMemorized ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="text-right my-2">
+              <p class="font-arabic text-3xl sm:text-4xl text-emerald-950 group-hover:text-emerald-800 transition-colors leading-snug" dir="rtl">
+                ${item.arabic}
+              </p>
+            </div>
+
+            <div class="pt-2.5 border-t border-cream-100 flex items-end justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-base text-slate-900 group-hover:text-emerald-800 transition-colors">${item.latin}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 line-clamp-1 mt-0.5">${item.meaning}</p>
+              </div>
+              <span class="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 group-hover:text-gold-600 transition-colors">
+                <span>Materi</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== AUDIO TEXT-TO-SPEECH (ARAB) ====================
+    function speakArabic(arabicText, latinName, event) {
+      if (event) event.stopPropagation();
+
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast(`Pelafalan: ${latinName} (${arabicText})`);
+          return;
+        }
+
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(arabicText);
+        utterance.lang = 'ar-SA';
+        utterance.rate = 0.85;
+
+        const voices = window.speechSynthesis.getVoices();
+        const arabicVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+        if (arabicVoice) utterance.voice = arabicVoice;
+
+        utterance.onstart = () => showToast(`Memutar pelafalan: ${latinName}`);
+        utterance.onerror = () => showToast(`Lafaz: ${latinName} — ${arabicText}`);
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        console.warn('Speech synthesis error:', err);
+        showToast(`Lafaz: ${latinName} — ${arabicText}`);
+      }
+    }
+
+    // ==================== BUKU MATERI DIGITAL & TADABBUR ====================
+    function openDetailModal(id) {
+      activeModalId = id;
+      const item = ASMAUL_HUSNA.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById('modal-number').textContent = item.id;
+      document.getElementById('modal-arabic').textContent = item.arabic;
+      document.getElementById('modal-latin').textContent = item.latin;
+      document.getElementById('modal-meaning').textContent = item.meaning;
+      document.getElementById('modal-dalil').textContent = item.dalil;
+
+      const chapterSelect = document.getElementById('modal-chapter-select');
+      if (chapterSelect) chapterSelect.value = String(item.id);
+
+      document.getElementById('modal-story-title').textContent = item.storyTitle;
+      document.getElementById('modal-story-body').textContent = item.storyBody;
+
+      document.getElementById('modal-case-title').textContent = item.caseTitle;
+      document.getElementById('modal-case-problem').textContent = item.caseProblem;
+      document.getElementById('modal-case-solution').textContent = item.caseSolution;
+
+      document.getElementById('modal-tadabbur').textContent = item.tadabbur;
+      document.getElementById('modal-wisdom-list').innerHTML = item.wisdoms.map((point, idx) => `
+        <li class="flex items-start gap-3 bg-cream-50/70 p-3.5 rounded-2xl border border-cream-200">
+          <span class="w-6 h-6 rounded-lg bg-emerald-800 text-gold-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+          <span class="text-sm text-slate-700 leading-relaxed">${point}</span>
+        </li>
+      `).join('');
+
+      const noteInput = document.getElementById('modal-personal-note');
+      if (noteInput) noteInput.value = personalNotes[id] || '';
+      const noteBadge = document.getElementById('note-saved-badge');
+      if (noteBadge) noteBadge.classList.add('hidden');
+
+      updateModalMemorizeButton(id);
+      switchBookChapter('kisah');
+
+      const scrollContainer = document.getElementById('book-scroll-container');
+      if (scrollContainer) scrollContainer.scrollTop = 0;
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function switchBookChapter(chapter) {
+      activeBookChapter = chapter;
+      ['kisah', 'kasus', 'hikmah'].forEach(ch => {
+        const panel = document.getElementById(`book-section-${ch}`);
+        const btn = document.getElementById(`book-tab-${ch}`);
+        if (panel) {
+          panel.classList.toggle('hidden', ch !== chapter);
+        }
+        if (btn) {
+          btn.className = ch === chapter
+            ? 'book-tab-btn py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-800 text-white shadow-xs transition-all flex items-center justify-center gap-1.5'
+            : 'book-tab-btn py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-white/60 transition-all flex items-center justify-center gap-1.5';
+        }
+      });
+    }
+
+    function updateModalMemorizeButton(id) {
+      const btn = document.getElementById('modal-memorize-btn');
+      if (!btn) return;
+      const isMem = memorizedIds.has(id);
+      if (isMem) {
+        btn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all border-2 border-emerald-800 bg-emerald-800 text-gold-300';
+        btn.innerHTML = `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Sudah Hafal</span>`;
+      } else {
+        btn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all border-2 border-emerald-800 bg-white text-emerald-900 hover:bg-emerald-50';
+        btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Tandai Sudah Hafal</span>`;
+      }
+    }
+
+    function toggleModalMemorized() {
+      toggleMemorized(activeModalId);
+    }
+
+    function speakModalName() {
+      const item = ASMAUL_HUSNA.find(x => x.id === activeModalId);
+      if (item) speakArabic(item.arabic, item.latin);
+    }
+
+    function navigateModal(delta) {
+      let nextId = activeModalId + delta;
+      if (nextId < 1) nextId = 99;
+      if (nextId > 99) nextId = 1;
+      openDetailModal(nextId);
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    // ==================== MODE FLASHCARD ====================
+    function updateFlashcardUI() {
+      const id = flashcardOrder[flashcardIndex] || 1;
+      const item = ASMAUL_HUSNA.find(x => x.id === id) || ASMAUL_HUSNA[0];
+      const isMem = memorizedIds.has(item.id);
+
+      document.getElementById('fc-current-pos').textContent = flashcardIndex + 1;
+      const statusBadge = document.getElementById('fc-status-badge');
+      if (isMem) {
+        statusBadge.textContent = 'Sudah Hafal';
+        statusBadge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold';
+      } else {
+        statusBadge.textContent = 'Belum Hafal';
+        statusBadge.className = 'px-2.5 py-0.5 rounded-full bg-cream-100 text-slate-600';
+      }
+
+      document.getElementById('fc-number').textContent = item.id;
+      document.getElementById('fc-arabic').textContent = item.arabic;
+      document.getElementById('fc-latin').textContent = item.latin;
+
+      document.getElementById('fc-back-latin').textContent = `${item.id}. ${item.latin}`;
+      document.getElementById('fc-back-arabic').textContent = item.arabic;
+      document.getElementById('fc-meaning').textContent = item.meaning;
+      document.getElementById('fc-tadabbur').textContent = item.tadabbur;
+
+      const memBtn = document.getElementById('fc-memorize-btn');
+      if (isMem) {
+        memBtn.className = 'flex-1 py-3.5 px-4 rounded-2xl bg-emerald-950 text-gold-300 font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95';
+        memBtn.innerHTML = `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Sudah Hafal</span>`;
+      } else {
+        memBtn.className = 'flex-1 py-3.5 px-4 rounded-2xl bg-emerald-800 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95';
+        memBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Tandai Hafal</span>`;
+      }
+    }
+
+    function flipFlashcard() {
+      const inner = document.getElementById('flashcard-inner');
+      if (!inner) return;
+      isFlashcardFlipped = !isFlashcardFlipped;
+      inner.classList.toggle('rotate-y-180', isFlashcardFlipped);
+    }
+
+    function setFlashcardFront() {
+      const inner = document.getElementById('flashcard-inner');
+      isFlashcardFlipped = false;
+      if (inner) inner.classList.remove('rotate-y-180');
+    }
+
+    function nextFlashcard() {
+      flashcardIndex = (flashcardIndex + 1) % flashcardOrder.length;
+      setFlashcardFront();
+      updateFlashcardUI();
+    }
+
+    function prevFlashcard() {
+      flashcardIndex = (flashcardIndex - 1 + flashcardOrder.length) % flashcardOrder.length;
+      setFlashcardFront();
+      updateFlashcardUI();
+    }
+
+    function toggleFlashcardShuffle() {
+      isFlashcardShuffled = !isFlashcardShuffled;
+      const label = document.getElementById('shuffle-label');
+      if (isFlashcardShuffled) {
+        flashcardOrder = ASMAUL_HUSNA.map(x => x.id);
+        for (let i = flashcardOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [flashcardOrder[i], flashcardOrder[j]] = [flashcardOrder[j], flashcardOrder[i]];
+        }
+        if (label) label.textContent = 'Acak';
+        showToast('Urutan flashcard diacak');
+      } else {
+        flashcardOrder = ASMAUL_HUSNA.map(x => x.id);
+        if (label) label.textContent = 'Urut (1-99)';
+        showToast('Urutan flashcard dikembalikan ke 1–99');
+      }
+      flashcardIndex = 0;
+      setFlashcardFront();
+      updateFlashcardUI();
+    }
+
+    function speakCurrentFlashcard() {
+      const id = flashcardOrder[flashcardIndex] || 1;
+      const item = ASMAUL_HUSNA.find(x => x.id === id);
+      if (item) speakArabic(item.arabic, item.latin);
+    }
+
+    function toggleCurrentFlashcardMemorized() {
+      const id = flashcardOrder[flashcardIndex] || 1;
+      toggleMemorized(id);
+    }
+
+    // ==================== GESTUR SENTUH (SWIPE) ====================
+    function setupTouchGestures() {
+      // Swipe horizontal pada kartu Flashcard untuk berpindah kartu
+      const fcArea = document.getElementById('flashcard-swipe-area');
+      if (fcArea) {
+        let startX = 0;
+        let startY = 0;
+
+        fcArea.addEventListener('touchstart', (e) => {
+          if (!e.touches || e.touches.length === 0) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }, { passive: true });
+
+        fcArea.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || e.changedTouches.length === 0) return;
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0) nextFlashcard();
+            else prevFlashcard();
+          }
+        }, { passive: true });
+      }
+    }
+
+    // ==================== MODE KUIS INTERAKTIF ====================
+    function startQuiz(mode) {
+      quizMode = mode;
+      quizScore = 0;
+      currentQuizIndex = 0;
+      quizAnswered = false;
+
+      const pool = [...ASMAUL_HUSNA];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      quizQuestions = pool.slice(0, 10).map(target => {
+        const distractors = ASMAUL_HUSNA.filter(x => x.id !== target.id);
+        for (let i = distractors.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [distractors[i], distractors[j]] = [distractors[j], distractors[i]];
+        }
+        const options = [target, ...distractors.slice(0, 3)];
+        for (let i = options.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [options[i], options[j]] = [options[j], options[i]];
+        }
+        return { target, options };
+      });
+
+      document.getElementById('quiz-start-screen').classList.add('hidden');
+      document.getElementById('quiz-result-screen').classList.add('hidden');
+      document.getElementById('quiz-active-screen').classList.remove('hidden');
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = quizQuestions[currentQuizIndex];
+      if (!q) return;
+
+      document.getElementById('quiz-q-number').textContent = currentQuizIndex + 1;
+      document.getElementById('quiz-score').textContent = quizScore;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQuizIndex + 1) / 10) * 100}%`;
+
+      const labelEl = document.getElementById('quiz-prompt-label');
+      const displayEl = document.getElementById('quiz-question-display');
+      const optionsEl = document.getElementById('quiz-options');
+      document.getElementById('quiz-feedback').classList.add('hidden');
+
+      if (quizMode === 'arab-to-meaning') {
+        labelEl.textContent = 'Apa arti dari Asmaul Husna berikut?';
+        displayEl.innerHTML = `
+          <p class="font-arabic text-4xl sm:text-5xl text-emerald-950 mb-2" dir="rtl">${q.target.arabic}</p>
+          <p class="text-lg sm:text-xl font-extrabold text-emerald-800">${q.target.latin}</p>
+        `;
+        optionsEl.innerHTML = q.options.map(opt => `
+          <button onclick="selectQuizAnswer(${opt.id}, this)" class="quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-cream-200 bg-white hover:border-emerald-700 hover:bg-emerald-50/40 font-semibold text-sm text-slate-800 transition-all">
+            ${opt.meaning}
+          </button>
+        `).join('');
+      } else {
+        labelEl.textContent = 'Manakah Asmaul Husna yang memiliki arti berikut?';
+        displayEl.innerHTML = `
+          <p class="text-xl sm:text-2xl font-extrabold text-emerald-950">"${q.target.meaning}"</p>
+        `;
+        optionsEl.innerHTML = q.options.map(opt => `
+          <button onclick="selectQuizAnswer(${opt.id}, this)" class="quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-cream-200 bg-white hover:border-emerald-700 hover:bg-emerald-50/40 transition-all flex items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-sm sm:text-base text-slate-900">${opt.latin}</p>
+              <p class="text-xs text-slate-500">#${opt.id}</p>
+            </div>
+            <span class="font-arabic text-2xl sm:text-3xl text-emerald-900" dir="rtl">${opt.arabic}</span>
+          </button>
+        `).join('');
+      }
+    }
+
+    function selectQuizAnswer(chosenId, btnEl) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const q = quizQuestions[currentQuizIndex];
+      const isCorrect = chosenId === q.target.id;
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const feedbackText = document.getElementById('quiz-feedback-text');
+
+      document.querySelectorAll('.quiz-opt-btn').forEach(b => {
+        b.disabled = true;
+        b.classList.add('opacity-75');
+      });
+
+      if (isCorrect) {
+        quizScore += 10;
+        document.getElementById('quiz-score').textContent = quizScore;
+        btnEl.classList.remove('opacity-75', 'border-cream-200', 'bg-white');
+        btnEl.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-950');
+        feedbackEl.className = 'rounded-2xl p-4 mb-4 text-sm font-medium flex items-center justify-between bg-emerald-100 text-emerald-950 border border-emerald-300';
+        feedbackText.textContent = `Benar! ${q.target.latin} (${q.target.arabic}) artinya "${q.target.meaning}".`;
+      } else {
+        btnEl.classList.remove('opacity-75', 'border-cream-200', 'bg-white');
+        btnEl.classList.add('border-red-500', 'bg-red-50', 'text-red-900');
+        feedbackEl.className = 'rounded-2xl p-4 mb-4 text-sm font-medium flex items-center justify-between bg-amber-100 text-amber-950 border border-amber-300';
+        feedbackText.textContent = `Kurang tepat. Jawaban benar: ${q.target.latin} — "${q.target.meaning}".`;
+      }
+
+      feedbackEl.classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      currentQuizIndex += 1;
+      if (currentQuizIndex < quizQuestions.length) {
+        renderQuizQuestion();
+      } else {
+        showQuizResults();
+      }
+    }
+
+    function showQuizResults() {
+      document.getElementById('quiz-active-screen').classList.add('hidden');
+      document.getElementById('quiz-result-screen').classList.remove('hidden');
+
+      const correctCount = quizScore / 10;
+      document.getElementById('quiz-result-badge').textContent = quizScore;
+      document.getElementById('quiz-result-desc').textContent = `Kamu berhasil menjawab ${correctCount} dari 10 pertanyaan dengan benar.`;
+
+      const titleEl = document.getElementById('quiz-result-title');
+      if (quizScore >= 80) titleEl.textContent = 'MasyaAllah, Luar Biasa!';
+      else if (quizScore >= 50) titleEl.textContent = 'Bagus, Terus Tingkatkan!';
+      else titleEl.textContent = 'Tetap Semangat Latihan!';
+    }
+
+    function resetQuizToMenu() {
+      document.getElementById('quiz-result-screen').classList.add('hidden');
+      document.getElementById('quiz-active-screen').classList.add('hidden');
+      document.getElementById('quiz-start-screen').classList.remove('hidden');
+    }
+
+    // ==================== RESET PROGRES & TOAST ====================
+    function resetProgressPrompt() {
+      const modal = document.getElementById('reset-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function confirmResetProgress() {
+      memorizedIds.clear();
+      saveProgressToStorage();
+      updateProgressUI();
+      renderGrid();
+      updateFlashcardUI();
+      if (!document.getElementById('detail-modal').classList.contains('hidden')) {
+        updateModalMemorizeButton(activeModalId);
+      }
+      closeResetModal();
+      showToast('Progres hafalan telah direset ke 0 / 99');
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    document.getElementById('detail-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'detail-modal') closeDetailModal();
+    });
+    document.getElementById('reset-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'reset-modal') closeResetModal();
+    });
+  </script>
+</body>
+</html>
